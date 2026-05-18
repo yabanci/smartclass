@@ -2,6 +2,7 @@ package server
 
 import (
 	"context"
+	"crypto/subtle"
 	"net/http"
 	"net/netip"
 	"time"
@@ -93,9 +94,10 @@ func New(d Deps) *Server {
 		EnableOpenMetrics: true,
 	})
 	if d.Cfg.MetricsToken != "" {
-		token := d.Cfg.MetricsToken
+		expected := []byte(d.Cfg.MetricsToken)
 		metricsHandler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			if r.Header.Get("X-Metrics-Token") != token {
+			got := []byte(r.Header.Get("X-Metrics-Token"))
+			if subtle.ConstantTimeCompare(got, expected) != 1 {
 				http.Error(w, `{"error":{"code":"unauthorized","message":"Unauthorized"}}`, http.StatusUnauthorized)
 				return
 			}

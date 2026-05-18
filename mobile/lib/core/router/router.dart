@@ -20,13 +20,21 @@ final _rootNavigatorKey = GlobalKey<NavigatorState>();
 final _shellNavigatorKey = GlobalKey<NavigatorState>();
 
 final routerProvider = Provider<GoRouter>((ref) {
-  final authState = ref.watch(authProvider);
+  // Single GoRouter instance for the app's lifetime; a tiny ValueNotifier
+  // bridges riverpod auth changes into GoRouter's refreshListenable so
+  // redirect re-evaluates without rebuilding the whole router. The redirect
+  // closure reads the latest auth state via ref.read at navigation time,
+  // never via captured stale state.
+  final authChanges = ValueNotifier<int>(0);
+  ref.listen(authProvider, (_, __) => authChanges.value++);
+  ref.onDispose(authChanges.dispose);
 
   return GoRouter(
     navigatorKey: _rootNavigatorKey,
     initialLocation: '/',
+    refreshListenable: authChanges,
     redirect: (context, state) {
-      final isAuth = authState.isAuthenticated;
+      final isAuth = ref.read(authProvider).isAuthenticated;
       final isAuthRoute = state.matchedLocation == '/login' ||
           state.matchedLocation == '/register';
 

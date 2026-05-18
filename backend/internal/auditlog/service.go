@@ -7,6 +7,8 @@ import (
 
 	"github.com/google/uuid"
 	"go.uber.org/zap"
+
+	"smartclass/internal/platform/metrics"
 )
 
 // Service is the default Recorder implementation. It persists entries in the
@@ -66,6 +68,7 @@ func (s *Service) Record(ctx context.Context, actor *uuid.UUID, entity string, e
 	select {
 	case s.buffer <- e:
 	default:
+		metrics.AuditEntriesDropped.Inc()
 		s.log.Warn("auditlog: buffer full, dropping entry", zap.String("entity", entity), zap.String("action", action))
 	}
 }
