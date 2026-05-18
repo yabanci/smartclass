@@ -1054,6 +1054,12 @@ abstract class AppLocalizations {
   /// **'End time must be after start time'**
   String get scheduleEndAfterStart;
 
+  /// No description provided for @commonOptionalSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} (optional)'**
+  String commonOptionalSuffix(String label);
+
   /// No description provided for @iotWizardFieldRequired.
   ///
   /// In en, this message translates to:

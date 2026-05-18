@@ -181,6 +181,12 @@
   "authEmailInvalid": "Введите корректный email",
   "scheduleSubjectRequired": "Укажите предмет",
   "scheduleEndAfterStart": "Время окончания должно быть позже начала",
+  "commonOptionalSuffix": "{label} (необязательно)",
+  "@commonOptionalSuffix": {
+    "placeholders": {
+      "label": { "type": "String" }
+    }
+  },
   "iotWizardFieldRequired": "Поле «{field}» обязательно",
   "@iotWizardFieldRequired": {
     "placeholders": {

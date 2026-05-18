@@ -318,7 +318,7 @@ class _AddSceneSheetState extends ConsumerState<_AddSceneSheet> {
               TextFormField(
                 controller: _descCtrl,
                 decoration: InputDecoration(
-                  labelText: '${l.scenesDescription} (optional)',
+                  labelText: l.commonOptionalSuffix(l.scenesDescription),
                   border: const OutlineInputBorder(),
                 ),
               ),

@@ -163,7 +163,7 @@ class _AddLessonSheetState extends ConsumerState<AddLessonSheet> {
               TextFormField(
                 controller: _notesCtrl,
                 decoration: InputDecoration(
-                  labelText: '${l.scheduleNotes} (optional)',
+                  labelText: l.commonOptionalSuffix(l.scheduleNotes),
                   border: const OutlineInputBorder(),
                 ),
                 maxLines: 2,

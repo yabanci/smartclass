@@ -524,6 +524,11 @@ class AppLocalizationsRu extends AppLocalizations {
       'Время окончания должно быть позже начала';
 
   @override
+  String commonOptionalSuffix(String label) {
+    return '$label (необязательно)';
+  }
+
+  @override
   String iotWizardFieldRequired(String field) {
     return 'Поле «$field» обязательно';
   }

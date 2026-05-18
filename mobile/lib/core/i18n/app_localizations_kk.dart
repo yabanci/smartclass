@@ -521,6 +521,11 @@ class AppLocalizationsKk extends AppLocalizations {
       'Аяқталу уақыты басталудан кейін болуы керек';
 
   @override
+  String commonOptionalSuffix(String label) {
+    return '$label (міндетті емес)';
+  }
+
+  @override
   String iotWizardFieldRequired(String field) {
     return '«$field» өрісі міндетті';
   }
