@@ -89,10 +89,14 @@ func New(d Deps) *Server {
 	// keeps Prometheus scrapers happy without a full JWT flow. When the env var
 	// is unset (default), the endpoint is open so local dev and docker-compose
 	// work out of the box. In internet-facing deployments, set METRICS_TOKEN.
-	metricsHandler := promhttp.HandlerFor(metrics.Registry, promhttp.HandlerOpts{
+	// Build the prom handler once and reuse it inside the auth gate;
+	// promhttp.HandlerFor allocates per call, so wrapping it inside the
+	// HandlerFunc closure (the prior shape) wasted work on every scrape.
+	inner := promhttp.HandlerFor(metrics.Registry, promhttp.HandlerOpts{
 		Registry:          metrics.Registry,
 		EnableOpenMetrics: true,
 	})
+	var metricsHandler http.Handler = inner
 	if d.Cfg.MetricsToken != "" {
 		expected := []byte(d.Cfg.MetricsToken)
 		metricsHandler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -101,10 +105,7 @@ func New(d Deps) *Server {
 				http.Error(w, `{"error":{"code":"unauthorized","message":"Unauthorized"}}`, http.StatusUnauthorized)
 				return
 			}
-			promhttp.HandlerFor(metrics.Registry, promhttp.HandlerOpts{
-				Registry:          metrics.Registry,
-				EnableOpenMetrics: true,
-			}).ServeHTTP(w, r)
+			inner.ServeHTTP(w, r)
 		})
 	}
 	r.Mount("/metrics", metricsHandler)

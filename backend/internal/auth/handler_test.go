@@ -157,6 +157,17 @@ func TestHandler_LoginAndRefresh(t *testing.T) {
 		assert.Equal(t, http.StatusUnauthorized, rec.Code)
 	})
 
+	t.Run("400 on oversized email rejects before mail.ParseAddress", func(t *testing.T) {
+		// Mirrors the register-side regression test: LoginRequest.Email also
+		// carries max=254 BEFORE the email tag so the giant payload never
+		// reaches the quadratic-time net/mail parser.
+		rec := doRequest(t, h, http.MethodPost, "/auth/login", map[string]any{
+			"email":    strings.Repeat("a", 300) + "@example.com",
+			"password": "password1",
+		})
+		assert.Equal(t, http.StatusBadRequest, rec.Code)
+	})
+
 	t.Run("refresh ok", func(t *testing.T) {
 		rec := doRequest(t, h, http.MethodPost, "/auth/login", map[string]any{
 			"email": "li@example.com", "password": "password1",
