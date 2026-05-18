@@ -11,29 +11,32 @@ final sceneEndpointsProvider = Provider<SceneEndpoints>(
 
 /// `true` when the scene list currently displayed was loaded from cache.
 /// Keyed by classroomId.
+class SceneFromCacheNotifier extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void set(bool value) => state = value;
+}
+
 final sceneFromCacheProvider =
-    StateProvider.family<bool, String>((ref, classroomId) => false);
+    NotifierProvider.family<SceneFromCacheNotifier, bool, String>(
+  (_) => SceneFromCacheNotifier(),
+);
 
-final sceneListProvider = StateNotifierProvider.family<SceneListNotifier,
-    AsyncValue<List<Scene>>, String>((ref, classroomId) {
-  return SceneListNotifier(
-    ref.watch(sceneEndpointsProvider),
-    classroomId,
-    ref,
-  );
-});
-
-class SceneListNotifier extends StateNotifier<AsyncValue<List<Scene>>> {
-  final SceneEndpoints _endpoints;
+class SceneListNotifier extends Notifier<AsyncValue<List<Scene>>> {
   final String classroomId;
-  final Ref _ref;
+  late final SceneEndpoints _endpoints;
 
-  SceneListNotifier(this._endpoints, this.classroomId, this._ref)
-      : super(const AsyncValue.loading()) {
-    load();
-  }
+  SceneListNotifier(this.classroomId);
 
   String get _cacheKey => 'scenes:$classroomId';
+
+  @override
+  AsyncValue<List<Scene>> build() {
+    _endpoints = ref.read(sceneEndpointsProvider);
+    Future.microtask(load);
+    return const AsyncValue.loading();
+  }
 
   Future<void> load() async {
     state = const AsyncValue.loading();
@@ -44,7 +47,7 @@ class SceneListNotifier extends StateNotifier<AsyncValue<List<Scene>>> {
         _cacheKey,
         list.map((s) => s.toJson()).toList(),
       );
-      _ref.read(sceneFromCacheProvider(classroomId).notifier).state = false;
+      ref.read(sceneFromCacheProvider(classroomId).notifier).set(false);
       state = AsyncValue.data(list);
     } catch (e, st) {
       final entry = OfflineCache.instance.get<List<Scene>>(
@@ -55,18 +58,17 @@ class SceneListNotifier extends StateNotifier<AsyncValue<List<Scene>>> {
             .toList(),
       );
       if (entry != null) {
-        _ref.read(sceneFromCacheProvider(classroomId).notifier).state = true;
+        ref.read(sceneFromCacheProvider(classroomId).notifier).set(true);
         state = AsyncValue.data(entry.data);
       } else {
-        _ref.read(sceneFromCacheProvider(classroomId).notifier).state = false;
+        ref.read(sceneFromCacheProvider(classroomId).notifier).set(false);
         state = AsyncValue.error(e, st);
       }
     }
   }
 
   // Throws on error — caller shows message to user
-  Future<SceneRunResult> run(String sceneId) =>
-      _endpoints.run(sceneId);
+  Future<SceneRunResult> run(String sceneId) => _endpoints.run(sceneId);
 
   Future<void> create({
     required String name,
@@ -87,3 +89,8 @@ class SceneListNotifier extends StateNotifier<AsyncValue<List<Scene>>> {
     await load();
   }
 }
+
+final sceneListProvider =
+    NotifierProvider.family<SceneListNotifier, AsyncValue<List<Scene>>, String>(
+  (classroomId) => SceneListNotifier(classroomId),
+);

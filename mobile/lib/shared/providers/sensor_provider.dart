@@ -19,13 +19,17 @@ class SensorState {
   const SensorState({this.readings = const []});
 }
 
-class SensorNotifier extends StateNotifier<SensorState> {
-  final SensorEndpoints _endpoints;
+class SensorNotifier extends Notifier<SensorState> {
   final String classroomId;
+  late final SensorEndpoints _endpoints;
 
-  SensorNotifier(this._endpoints, this.classroomId)
-      : super(const SensorState()) {
-    load();
+  SensorNotifier(this.classroomId);
+
+  @override
+  SensorState build() {
+    _endpoints = ref.read(sensorEndpointsProvider);
+    Future.microtask(load);
+    return const SensorState();
   }
 
   Future<void> load() async {
@@ -56,7 +60,7 @@ class SensorNotifier extends StateNotifier<SensorState> {
   }
 }
 
-final sensorNotifierProvider = StateNotifierProvider.family<SensorNotifier,
-    SensorState, String>((ref, classroomId) {
-  return SensorNotifier(ref.watch(sensorEndpointsProvider), classroomId);
-});
+final sensorNotifierProvider =
+    NotifierProvider.family<SensorNotifier, SensorState, String>(
+  (classroomId) => SensorNotifier(classroomId),
+);

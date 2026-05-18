@@ -75,52 +75,55 @@ class _DeviceList extends ConsumerWidget {
         if (isFromCache) const CachedBanner(),
         Expanded(
           child: devicesAsync.when(
-      loading: () => const LoadingIndicator(),
-      error: (e, _) => ErrorView(
-        message: friendlyError(e),
-        onRetry: () =>
-            ref.read(deviceListProvider(classroomId).notifier).load(),
-        retryLabel: l.commonRetry,
-      ),
-      data: (devices) {
-        if (devices.isEmpty) {
-          return Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.devices_other, size: 64, color: Colors.grey),
-                const SizedBox(height: 16),
-                Text(l.devicesEmpty,
-                    style: const TextStyle(fontSize: 16, color: Colors.grey)),
-                const SizedBox(height: 16),
-                OutlinedButton.icon(
-                  icon: const Icon(Icons.wifi_find),
-                  label: Text(l.devicesFindIot),
-                  onPressed: () => context.push('/devices/iot-wizard'),
-                ),
-              ],
+            loading: () => const LoadingIndicator(),
+            error: (e, _) => ErrorView(
+              message: friendlyError(e),
+              onRetry: () =>
+                  ref.read(deviceListProvider(classroomId).notifier).load(),
+              retryLabel: l.commonRetry,
             ),
-          );
-        }
-        return RefreshIndicator(
-          onRefresh: () =>
-              ref.read(deviceListProvider(classroomId).notifier).load(),
-          child: ListView.separated(
-            padding: const EdgeInsets.all(16),
-            itemCount: devices.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 8),
-            itemBuilder: (context, index) {
-              final device = devices[index];
-              return DeviceCard(
-                device: device,
-                classroomId: classroomId,
-                onDelete: () => _confirmDelete(context, ref, device.id),
-                onEdit: () => _showEditForm(context, ref, classroomId, device),
+            data: (devices) {
+              if (devices.isEmpty) {
+                return Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.devices_other,
+                          size: 64, color: Colors.grey),
+                      const SizedBox(height: 16),
+                      Text(l.devicesEmpty,
+                          style: const TextStyle(
+                              fontSize: 16, color: Colors.grey)),
+                      const SizedBox(height: 16),
+                      OutlinedButton.icon(
+                        icon: const Icon(Icons.wifi_find),
+                        label: Text(l.devicesFindIot),
+                        onPressed: () => context.push('/devices/iot-wizard'),
+                      ),
+                    ],
+                  ),
+                );
+              }
+              return RefreshIndicator(
+                onRefresh: () =>
+                    ref.read(deviceListProvider(classroomId).notifier).load(),
+                child: ListView.separated(
+                  padding: const EdgeInsets.all(16),
+                  itemCount: devices.length,
+                  separatorBuilder: (_, __) => const SizedBox(height: 8),
+                  itemBuilder: (context, index) {
+                    final device = devices[index];
+                    return DeviceCard(
+                      device: device,
+                      classroomId: classroomId,
+                      onDelete: () => _confirmDelete(context, ref, device.id),
+                      onEdit: () =>
+                          _showEditForm(context, ref, classroomId, device),
+                    );
+                  },
+                ),
               );
             },
-          ),
-        );
-      },
           ),
         ),
       ],
@@ -170,9 +173,7 @@ class _DeviceList extends ConsumerWidget {
       ),
     );
     if (confirm == true) {
-      await ref
-          .read(deviceListProvider(classroomId).notifier)
-          .delete(deviceId);
+      await ref.read(deviceListProvider(classroomId).notifier).delete(deviceId);
     }
   }
 }
@@ -200,7 +201,12 @@ class _EditDeviceSheetState extends ConsumerState<_EditDeviceSheet> {
   bool _saving = false;
 
   static const _types = [
-    'switch', 'light', 'climate', 'fan', 'cover', 'sensor'
+    'switch',
+    'light',
+    'climate',
+    'fan',
+    'cover',
+    'sensor'
   ];
 
   @override
@@ -209,8 +215,7 @@ class _EditDeviceSheetState extends ConsumerState<_EditDeviceSheet> {
     _nameCtrl = TextEditingController(text: widget.device.name);
     _brandCtrl = TextEditingController(text: widget.device.brand);
     _driverCtrl = TextEditingController(text: widget.device.driver);
-    _configCtrl = TextEditingController(
-        text: jsonEncode(widget.device.config));
+    _configCtrl = TextEditingController(text: jsonEncode(widget.device.config));
     _type = widget.device.type;
   }
 
@@ -244,7 +249,8 @@ class _EditDeviceSheetState extends ConsumerState<_EditDeviceSheet> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(friendlyError(e)), backgroundColor: Colors.red),
+          SnackBar(
+              content: Text(friendlyError(e)), backgroundColor: Colors.red),
         );
       }
     } finally {
@@ -270,7 +276,8 @@ class _EditDeviceSheetState extends ConsumerState<_EditDeviceSheet> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(l.commonEdit,
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                  style: const TextStyle(
+                      fontSize: 18, fontWeight: FontWeight.bold)),
               const SizedBox(height: 16),
               TextFormField(
                 controller: _nameCtrl,

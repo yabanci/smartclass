@@ -89,8 +89,8 @@ class SceneEndpoints {
       Future.value(resp),
       (d) => SceneRunResult.fromJson(d as Map<String, dynamic>),
     );
-    final isPartial = resp.statusCode == 207 ||
-        result.steps.any((s) => !s.success);
+    final isPartial =
+        resp.statusCode == 207 || result.steps.any((s) => !s.success);
     if (isPartial) {
       throw PartialFailureException(
         '${result.successCount}/${result.total} steps succeeded',

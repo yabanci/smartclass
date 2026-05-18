@@ -47,8 +47,7 @@ class ClassroomPicker extends ConsumerWidget {
                       .toList(),
                   onChanged: (id) {
                     if (id == null) return;
-                    final classroom =
-                        classrooms.firstWhere((c) => c.id == id);
+                    final classroom = classrooms.firstWhere((c) => c.id == id);
                     ref
                         .read(activeClassroomProvider.notifier)
                         .select(classroom);
@@ -64,7 +63,8 @@ class ClassroomPicker extends ConsumerWidget {
                 onSelected: (action) async {
                   switch (action) {
                     case _ClassroomAction.rename:
-                      await _renameClassroom(context, ref, active.id, active.name);
+                      await _renameClassroom(
+                          context, ref, active.id, active.name);
                     case _ClassroomAction.delete:
                       await _deleteClassroom(context, ref, active.id);
                   }
@@ -143,8 +143,7 @@ class ClassroomPicker extends ConsumerWidget {
           if (context.mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                  content: Text(friendlyError(e)),
-                  backgroundColor: Colors.red),
+                  content: Text(friendlyError(e)), backgroundColor: Colors.red),
             );
           }
         }
@@ -186,8 +185,7 @@ class ClassroomPicker extends ConsumerWidget {
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-                content: Text(friendlyError(e)),
-                backgroundColor: Colors.red),
+                content: Text(friendlyError(e)), backgroundColor: Colors.red),
           );
         }
       }

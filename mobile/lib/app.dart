@@ -9,7 +9,16 @@ import 'core/i18n/app_localizations.dart';
 import 'core/router/router.dart';
 import 'shared/widgets/offline_banner.dart';
 
-final localeProvider = StateProvider<Locale>((ref) => const Locale('en'));
+class LocaleNotifier extends Notifier<Locale> {
+  @override
+  Locale build() => const Locale('en');
+
+  void setLocale(Locale locale) => state = locale;
+}
+
+final localeProvider = NotifierProvider<LocaleNotifier, Locale>(
+  LocaleNotifier.new,
+);
 
 // Exact colors from tailwind.config.js
 const kPrimary = Color(0xFF3A7BFF);
@@ -48,7 +57,8 @@ class SmartClassApp extends ConsumerWidget {
       theme: _buildTheme(Brightness.light),
       darkTheme: _buildTheme(Brightness.dark),
       routerConfig: router,
-      builder: (context, child) => OfflineBanner(child: child ?? const SizedBox.shrink()),
+      builder: (context, child) =>
+          OfflineBanner(child: child ?? const SizedBox.shrink()),
     );
   }
 
@@ -76,7 +86,9 @@ class SmartClassApp extends ConsumerWidget {
       surface: isDark ? kDarkCard : Colors.white,
       onSurface: isDark ? Colors.white : const Color(0xFF1e293b),
       surfaceContainerHighest: isDark ? kDarkSurface : kSurface,
-      outline: isDark ? Colors.white12 : const Color(0xFF1e3a8a).withValues(alpha: 0.1),
+      outline: isDark
+          ? Colors.white12
+          : const Color(0xFF1e3a8a).withValues(alpha: 0.1),
     );
 
     final textTheme = GoogleFonts.nunitoTextTheme(
@@ -94,9 +106,8 @@ class SmartClassApp extends ConsumerWidget {
         foregroundColor: isDark ? Colors.white : const Color(0xFF1e293b),
         elevation: 0,
         scrolledUnderElevation: 0,
-        systemOverlayStyle: isDark
-            ? SystemUiOverlayStyle.light
-            : SystemUiOverlayStyle.dark,
+        systemOverlayStyle:
+            isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
         titleTextStyle: GoogleFonts.nunito(
           fontSize: 20,
           fontWeight: FontWeight.w700,
@@ -147,7 +158,8 @@ class SmartClassApp extends ConsumerWidget {
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: kDanger, width: 1.5),
         ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         labelStyle: TextStyle(
           color: isDark ? Colors.white60 : const Color(0xFF64748b),
           fontFamily: 'Nunito',
@@ -162,7 +174,8 @@ class SmartClassApp extends ConsumerWidget {
           backgroundColor: kPrimary,
           foregroundColor: Colors.white,
           elevation: 0,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           textStyle: const TextStyle(
             fontFamily: 'Nunito',
@@ -175,7 +188,8 @@ class SmartClassApp extends ConsumerWidget {
         style: FilledButton.styleFrom(
           backgroundColor: kPrimary,
           foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           textStyle: const TextStyle(
             fontFamily: 'Nunito',
@@ -188,7 +202,8 @@ class SmartClassApp extends ConsumerWidget {
         style: OutlinedButton.styleFrom(
           foregroundColor: kPrimary,
           side: const BorderSide(color: kPrimary),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           textStyle: const TextStyle(
             fontFamily: 'Nunito',
@@ -259,7 +274,9 @@ class SmartClassApp extends ConsumerWidget {
         surfaceTintColor: Colors.transparent,
       ),
       dividerTheme: DividerThemeData(
-        color: isDark ? Colors.white12 : const Color(0xFF1e3a8a).withValues(alpha: 0.08),
+        color: isDark
+            ? Colors.white12
+            : const Color(0xFF1e3a8a).withValues(alpha: 0.08),
         thickness: 1,
         space: 1,
       ),

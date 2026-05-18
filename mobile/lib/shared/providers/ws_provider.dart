@@ -14,25 +14,27 @@ final wsEventsProvider = StreamProvider<WsEvent>((ref) {
   return ref.watch(wsProvider).events;
 });
 
-class WsConnectionNotifier extends StateNotifier<bool> {
-  final WsClient _ws;
-  final WsEndpoints _wsEndpoints;
-  final ConnectionResolver _resolver;
-  StreamSubscription<WsState>? _stateSub;
+class WsConnectionNotifier extends Notifier<bool> {
+  late final WsClient _ws;
+  late final WsEndpoints _wsEndpoints;
+  late final ConnectionResolver _resolver;
 
-  WsConnectionNotifier(this._ws, this._wsEndpoints, this._resolver)
-      : super(false) {
-    _stateSub = _ws.connectionState.listen((wsState) {
-      if (wsState == WsState.failed && mounted) {
+  @override
+  bool build() {
+    _ws = ref.read(wsProvider);
+    // B-005: watch apiClientProvider so WsEndpoints is rebuilt when client changes
+    final apiClient = ref.read(apiClientProvider);
+    _wsEndpoints = WsEndpoints(apiClient);
+    _resolver = ConnectionResolver.instance;
+
+    final sub = _ws.connectionState.listen((wsState) {
+      if (wsState == WsState.failed) {
         state = false;
       }
     });
-  }
+    ref.onDispose(sub.cancel);
 
-  @override
-  void dispose() {
-    _stateSub?.cancel();
-    super.dispose();
+    return false;
   }
 
   /// Connects the WebSocket. The auth flow is:
@@ -78,13 +80,6 @@ class WsConnectionNotifier extends StateNotifier<bool> {
   }
 }
 
-final wsConnectionProvider =
-    StateNotifierProvider<WsConnectionNotifier, bool>((ref) {
-  // B-005: watch apiClientProvider so WsEndpoints is rebuilt when client changes
-  final apiClient = ref.watch(apiClientProvider);
-  return WsConnectionNotifier(
-    ref.watch(wsProvider),
-    WsEndpoints(apiClient),
-    ConnectionResolver.instance,
-  );
-});
+final wsConnectionProvider = NotifierProvider<WsConnectionNotifier, bool>(
+  WsConnectionNotifier.new,
+);

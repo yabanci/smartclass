@@ -9,12 +9,14 @@ final notificationEndpointsProvider = Provider<NotificationEndpoints>(
 );
 
 class NotificationListNotifier
-    extends StateNotifier<AsyncValue<List<AppNotification>>> {
-  final NotificationEndpoints _endpoints;
+    extends Notifier<AsyncValue<List<AppNotification>>> {
+  late final NotificationEndpoints _endpoints;
 
-  NotificationListNotifier(this._endpoints)
-      : super(const AsyncValue.loading()) {
-    load();
+  @override
+  AsyncValue<List<AppNotification>> build() {
+    _endpoints = ref.read(notificationEndpointsProvider);
+    Future.microtask(load);
+    return const AsyncValue.loading();
   }
 
   Future<void> load() async {
@@ -56,10 +58,10 @@ class NotificationListNotifier
   }
 }
 
-final notificationListProvider = StateNotifierProvider<
-    NotificationListNotifier, AsyncValue<List<AppNotification>>>((ref) {
-  return NotificationListNotifier(ref.watch(notificationEndpointsProvider));
-});
+final notificationListProvider = NotifierProvider<NotificationListNotifier,
+    AsyncValue<List<AppNotification>>>(
+  NotificationListNotifier.new,
+);
 
 // B-112: derive unread count from the already-loaded list instead of a separate
 // network call on every rebuild, so no extra request is made.

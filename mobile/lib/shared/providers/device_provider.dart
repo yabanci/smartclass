@@ -11,29 +11,32 @@ final deviceEndpointsProvider = Provider<DeviceEndpoints>(
 
 /// `true` when the device list currently displayed was loaded from cache.
 /// Keyed by classroomId.
+class DeviceFromCacheNotifier extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void set(bool value) => state = value;
+}
+
 final deviceFromCacheProvider =
-    StateProvider.family<bool, String>((ref, classroomId) => false);
+    NotifierProvider.family<DeviceFromCacheNotifier, bool, String>(
+  (_) => DeviceFromCacheNotifier(),
+);
 
-final deviceListProvider = StateNotifierProvider.family<DeviceListNotifier,
-    AsyncValue<List<Device>>, String>((ref, classroomId) {
-  return DeviceListNotifier(
-    ref.watch(deviceEndpointsProvider),
-    classroomId,
-    ref,
-  );
-});
-
-class DeviceListNotifier extends StateNotifier<AsyncValue<List<Device>>> {
-  final DeviceEndpoints _endpoints;
+class DeviceListNotifier extends Notifier<AsyncValue<List<Device>>> {
   final String classroomId;
-  final Ref _ref;
+  late final DeviceEndpoints _endpoints;
 
-  DeviceListNotifier(this._endpoints, this.classroomId, this._ref)
-      : super(const AsyncValue.loading()) {
-    load();
-  }
+  DeviceListNotifier(this.classroomId);
 
   String get _cacheKey => 'devices:$classroomId';
+
+  @override
+  AsyncValue<List<Device>> build() {
+    _endpoints = ref.read(deviceEndpointsProvider);
+    Future.microtask(load);
+    return const AsyncValue.loading();
+  }
 
   Future<void> load() async {
     state = const AsyncValue.loading();
@@ -44,7 +47,7 @@ class DeviceListNotifier extends StateNotifier<AsyncValue<List<Device>>> {
         _cacheKey,
         list.map((d) => d.toJson()).toList(),
       );
-      _ref.read(deviceFromCacheProvider(classroomId).notifier).state = false;
+      ref.read(deviceFromCacheProvider(classroomId).notifier).set(false);
       state = AsyncValue.data(list);
     } catch (e, st) {
       final entry = OfflineCache.instance.get<List<Device>>(
@@ -55,21 +58,23 @@ class DeviceListNotifier extends StateNotifier<AsyncValue<List<Device>>> {
             .toList(),
       );
       if (entry != null) {
-        _ref.read(deviceFromCacheProvider(classroomId).notifier).state = true;
+        ref.read(deviceFromCacheProvider(classroomId).notifier).set(true);
         state = AsyncValue.data(entry.data);
       } else {
-        _ref.read(deviceFromCacheProvider(classroomId).notifier).state = false;
+        ref.read(deviceFromCacheProvider(classroomId).notifier).set(false);
         state = AsyncValue.error(e, st);
       }
     }
   }
 
-  Future<void> sendCommand(String deviceId, String type, {dynamic value}) async {
+  Future<void> sendCommand(String deviceId, String type,
+      {dynamic value}) async {
     final updated = await _endpoints.sendCommand(deviceId, type, value: value);
     // B-106: update optimistic state first, then reload unconditionally
     state.whenData((devices) {
       state = AsyncValue.data([
-        for (final d in devices) if (d.id == deviceId) updated else d
+        for (final d in devices)
+          if (d.id == deviceId) updated else d
       ]);
     });
     await load();
@@ -113,3 +118,8 @@ class DeviceListNotifier extends StateNotifier<AsyncValue<List<Device>>> {
     });
   }
 }
+
+final deviceListProvider = NotifierProvider.family<DeviceListNotifier,
+    AsyncValue<List<Device>>, String>(
+  (classroomId) => DeviceListNotifier(classroomId),
+);

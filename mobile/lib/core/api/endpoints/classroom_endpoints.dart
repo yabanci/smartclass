@@ -10,7 +10,9 @@ class ClassroomEndpoints {
           if (limit != null) 'limit': limit.toString(),
           if (offset != null) 'offset': offset.toString(),
         }),
-        (d) => (d as List).map((e) => Classroom.fromJson(e as Map<String, dynamic>)).toList(),
+        (d) => (d as List)
+            .map((e) => Classroom.fromJson(e as Map<String, dynamic>))
+            .toList(),
       );
 
   Future<Classroom> create({required String name, String? description}) =>

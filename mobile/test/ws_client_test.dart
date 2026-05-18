@@ -30,11 +30,13 @@ void main() {
       client.resetForTest();
     });
 
-    test('second concurrent caller receives error when first connect throws', () async {
+    test('second concurrent caller receives error when first connect throws',
+        () async {
       // Arrange: a ticket factory that throws on first call.
       // Both callers issue connect() before the first has resolved; the second
       // awaits _connecting which now completes with an error.
-      final barrier = Completer<void>(); // used to hold the factory open briefly
+      final barrier =
+          Completer<void>(); // used to hold the factory open briefly
       int callCount = 0;
 
       Future<String> failingFactory() async {
@@ -69,10 +71,12 @@ void main() {
       // Factory should only have been called once (second caller awaited the
       // in-flight future rather than calling the factory again).
       expect(callCount, 1,
-          reason: 'second caller must piggy-back the first future, not call factory twice');
+          reason:
+              'second caller must piggy-back the first future, not call factory twice');
     });
 
-    test('successful connect does not affect subsequent independent connect', () async {
+    test('successful connect does not affect subsequent independent connect',
+        () async {
       // First connect succeeds (factory returns a ticket but socket will fail
       // to upgrade — that's OK, _connectUrl swallows it and schedules reconnect).
       // Key: connect() itself must complete without throwing.

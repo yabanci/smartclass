@@ -20,9 +20,8 @@ class NotificationsPage extends ConsumerWidget {
         title: Text(l.notificationsTitle),
         actions: [
           TextButton(
-            onPressed: () => ref
-                .read(notificationListProvider.notifier)
-                .markAllRead(),
+            onPressed: () =>
+                ref.read(notificationListProvider.notifier).markAllRead(),
             child: Text(l.notificationsMarkAllRead),
           ),
         ],
@@ -31,8 +30,7 @@ class NotificationsPage extends ConsumerWidget {
         loading: () => const LoadingIndicator(),
         error: (e, _) => ErrorView(
           message: friendlyError(e),
-          onRetry: () =>
-              ref.read(notificationListProvider.notifier).load(),
+          onRetry: () => ref.read(notificationListProvider.notifier).load(),
         ),
         data: (notifications) {
           if (notifications.isEmpty) {
@@ -50,8 +48,7 @@ class NotificationsPage extends ConsumerWidget {
             );
           }
           return RefreshIndicator(
-            onRefresh: () =>
-                ref.read(notificationListProvider.notifier).load(),
+            onRefresh: () => ref.read(notificationListProvider.notifier).load(),
             child: ListView.separated(
               padding: const EdgeInsets.symmetric(vertical: 8),
               itemCount: notifications.length,
@@ -62,12 +59,10 @@ class NotificationsPage extends ConsumerWidget {
                   leading: _typeIcon(n.type),
                   title: Text(n.title,
                       style: TextStyle(
-                          fontWeight: n.isRead
-                              ? FontWeight.normal
-                              : FontWeight.bold)),
+                          fontWeight:
+                              n.isRead ? FontWeight.normal : FontWeight.bold)),
                   subtitle: Text(n.message,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis),
+                      maxLines: 2, overflow: TextOverflow.ellipsis),
                   trailing: n.isRead
                       ? null
                       : IconButton(
@@ -103,15 +98,14 @@ class NotificationsPage extends ConsumerWidget {
         return const CircleAvatar(
           backgroundColor: Colors.orange,
           radius: 16,
-          child: Icon(Icons.warning_amber_outlined,
-              color: Colors.white, size: 16),
+          child:
+              Icon(Icons.warning_amber_outlined, color: Colors.white, size: 16),
         );
       default:
         return const CircleAvatar(
           backgroundColor: Colors.blue,
           radius: 16,
-          child:
-              Icon(Icons.info_outline, color: Colors.white, size: 16),
+          child: Icon(Icons.info_outline, color: Colors.white, size: 16),
         );
     }
   }

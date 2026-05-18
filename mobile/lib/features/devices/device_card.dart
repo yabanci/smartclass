@@ -29,10 +29,14 @@ _DeviceStyle _styleFor(String type) {
 
 IconData deviceIcon(String type) {
   final t = type.toLowerCase();
-  if (t.contains('climat') || t.contains('ac') || t.contains('thermo')) return Icons.ac_unit;
+  if (t.contains('climat') || t.contains('ac') || t.contains('thermo')) {
+    return Icons.ac_unit;
+  }
   if (t.contains('light')) return Icons.lightbulb_outlined;
   if (t.contains('fan')) return Icons.air;
-  if (t.contains('cover') || t.contains('blind') || t.contains('curtain')) return Icons.blinds;
+  if (t.contains('cover') || t.contains('blind') || t.contains('curtain')) {
+    return Icons.blinds;
+  }
   if (t.contains('sensor')) return Icons.thermostat;
   return Icons.power;
 }
@@ -102,7 +106,8 @@ class _DeviceCardState extends ConsumerState<DeviceCard> {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Center(
-                  child: Text(style.emoji, style: const TextStyle(fontSize: 22)),
+                  child:
+                      Text(style.emoji, style: const TextStyle(fontSize: 22)),
                 ),
               ),
               const SizedBox(width: 12),
@@ -141,7 +146,8 @@ class _DeviceCardState extends ConsumerState<DeviceCard> {
                       '${device.brand} · ${device.type}',
                       style: TextStyle(
                         fontSize: 12,
-                        color: isDark ? Colors.white54 : const Color(0xFF64748b),
+                        color:
+                            isDark ? Colors.white54 : const Color(0xFF64748b),
                       ),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -154,22 +160,26 @@ class _DeviceCardState extends ConsumerState<DeviceCard> {
                 const SizedBox(
                   width: 32,
                   height: 32,
-                  child: CircularProgressIndicator(strokeWidth: 2, color: kPrimary),
+                  child: CircularProgressIndicator(
+                      strokeWidth: 2, color: kPrimary),
                 )
               else if (device.type.toLowerCase() != 'sensor')
-                _Toggle(isOn: isOn, onToggle: () => _sendCommand(isOn ? 'OFF' : 'ON')),
+                _Toggle(
+                    isOn: isOn,
+                    onToggle: () => _sendCommand(isOn ? 'OFF' : 'ON')),
 
               // Edit / delete
               IconButton(
-                icon: Icon(Icons.edit_outlined, size: 16,
-                    color: kPrimary.withValues(alpha: 0.8)),
+                icon: Icon(Icons.edit_outlined,
+                    size: 16, color: kPrimary.withValues(alpha: 0.8)),
                 onPressed: widget.onEdit,
                 visualDensity: VisualDensity.compact,
                 padding: const EdgeInsets.all(6),
                 tooltip: l.commonEdit,
               ),
               IconButton(
-                icon: const Icon(Icons.delete_outlined, size: 16, color: kDanger),
+                icon:
+                    const Icon(Icons.delete_outlined, size: 16, color: kDanger),
                 onPressed: widget.onDelete,
                 visualDensity: VisualDensity.compact,
                 padding: const EdgeInsets.all(6),
@@ -195,7 +205,10 @@ class _DeviceCardState extends ConsumerState<DeviceCard> {
 
     if (t.contains('light')) {
       return _SliderControl(
-        label: l.devicesBrightness, unit: '%', min: 0, max: 100,
+        label: l.devicesBrightness,
+        unit: '%',
+        min: 0,
+        max: 100,
         value: configVal ?? 75,
         color: kPrimary,
         onCommit: (v) => _sendCommand('SET_VALUE', value: v.round()),
@@ -203,7 +216,10 @@ class _DeviceCardState extends ConsumerState<DeviceCard> {
     }
     if (t.contains('climat') || t.contains('ac') || t.contains('thermo')) {
       return _SliderControl(
-        label: l.devicesTemperature, unit: '°C', min: 16, max: 30,
+        label: l.devicesTemperature,
+        unit: '°C',
+        min: 16,
+        max: 30,
         value: configVal ?? 22,
         color: Colors.blue,
         onCommit: (v) => _sendCommand('SET_VALUE', value: v.round()),
@@ -220,7 +236,10 @@ class _DeviceCardState extends ConsumerState<DeviceCard> {
     }
     if (t.contains('cover') || t.contains('blind') || t.contains('curtain')) {
       return _SliderControl(
-        label: l.devicesLevel, unit: '%', min: 0, max: 100,
+        label: l.devicesLevel,
+        unit: '%',
+        min: 0,
+        max: 100,
         value: configVal ?? 50,
         color: Colors.purple,
         onCommit: (v) => _sendCommand('SET_VALUE', value: v.round()),
@@ -377,7 +396,8 @@ class _FanControl extends StatelessWidget {
           const SizedBox(width: 6),
           _FanBtn(label: labelMid, level: 66, current: value, onTap: onChanged),
           const SizedBox(width: 6),
-          _FanBtn(label: labelHigh, level: 100, current: value, onTap: onChanged),
+          _FanBtn(
+              label: labelHigh, level: 100, current: value, onTap: onChanged),
         ],
       ),
     );
@@ -390,8 +410,11 @@ class _FanBtn extends StatelessWidget {
   final int current;
   final ValueChanged<int> onTap;
 
-  const _FanBtn({required this.label, required this.level,
-      required this.current, required this.onTap});
+  const _FanBtn(
+      {required this.label,
+      required this.level,
+      required this.current,
+      required this.onTap});
 
   @override
   Widget build(BuildContext context) {

@@ -10,25 +10,26 @@ final classroomEndpointsProvider = Provider<ClassroomEndpoints>(
 );
 
 /// `true` when the list currently displayed was loaded from cache.
-final classroomFromCacheProvider = StateProvider<bool>((ref) => false);
+class ClassroomFromCacheNotifier extends Notifier<bool> {
+  @override
+  bool build() => false;
 
-final classroomListProvider =
-    StateNotifierProvider<ClassroomListNotifier, AsyncValue<List<Classroom>>>(
-        (ref) {
-  return ClassroomListNotifier(
-    ref.watch(classroomEndpointsProvider),
-    ref,
-  );
-});
+  void set(bool value) => state = value;
+}
 
-class ClassroomListNotifier
-    extends StateNotifier<AsyncValue<List<Classroom>>> {
-  final ClassroomEndpoints _endpoints;
-  final Ref _ref;
+final classroomFromCacheProvider =
+    NotifierProvider<ClassroomFromCacheNotifier, bool>(
+  ClassroomFromCacheNotifier.new,
+);
 
-  ClassroomListNotifier(this._endpoints, this._ref)
-      : super(const AsyncValue.loading()) {
-    load();
+class ClassroomListNotifier extends Notifier<AsyncValue<List<Classroom>>> {
+  late final ClassroomEndpoints _endpoints;
+
+  @override
+  AsyncValue<List<Classroom>> build() {
+    _endpoints = ref.read(classroomEndpointsProvider);
+    Future.microtask(load);
+    return const AsyncValue.loading();
   }
 
   Future<void> load() async {
@@ -41,7 +42,7 @@ class ClassroomListNotifier
         'all',
         list.map((c) => c.toJson()).toList(),
       );
-      _ref.read(classroomFromCacheProvider.notifier).state = false;
+      ref.read(classroomFromCacheProvider.notifier).set(false);
       state = AsyncValue.data(list);
     } catch (e, st) {
       // Fall back to cache on any error
@@ -53,10 +54,10 @@ class ClassroomListNotifier
             .toList(),
       );
       if (entry != null) {
-        _ref.read(classroomFromCacheProvider.notifier).state = true;
+        ref.read(classroomFromCacheProvider.notifier).set(true);
         state = AsyncValue.data(entry.data);
       } else {
-        _ref.read(classroomFromCacheProvider.notifier).state = false;
+        ref.read(classroomFromCacheProvider.notifier).set(false);
         state = AsyncValue.error(e, st);
       }
     }
@@ -76,13 +77,20 @@ class ClassroomListNotifier
   }
 }
 
-final activeClassroomProvider =
-    StateNotifierProvider<ActiveClassroomNotifier, Classroom?>((ref) {
-  return ActiveClassroomNotifier();
-});
+final classroomListProvider =
+    NotifierProvider<ClassroomListNotifier, AsyncValue<List<Classroom>>>(
+  ClassroomListNotifier.new,
+);
 
-class ActiveClassroomNotifier extends StateNotifier<Classroom?> {
-  ActiveClassroomNotifier() : super(null);
+class ActiveClassroomNotifier extends Notifier<Classroom?> {
+  @override
+  Classroom? build() => null;
+
   void select(Classroom classroom) => state = classroom;
   void clear() => state = null;
 }
+
+final activeClassroomProvider =
+    NotifierProvider<ActiveClassroomNotifier, Classroom?>(
+  ActiveClassroomNotifier.new,
+);

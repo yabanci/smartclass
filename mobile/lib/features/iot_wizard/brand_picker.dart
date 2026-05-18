@@ -82,15 +82,14 @@ class BrandPickerWidget extends StatelessWidget {
         ...kBrands.map((brand) => Card(
               margin: const EdgeInsets.only(bottom: 8),
               child: ListTile(
-                leading: Text(brand.emoji,
-                    style: const TextStyle(fontSize: 28)),
+                leading:
+                    Text(brand.emoji, style: const TextStyle(fontSize: 28)),
                 title: Text(brand.name),
                 subtitle: Text(
                   brand.pairing == 'cloud' ? 'Cloud setup' : 'Local network',
                   style: TextStyle(
-                    color: brand.pairing == 'cloud'
-                        ? Colors.blue
-                        : Colors.green,
+                    color:
+                        brand.pairing == 'cloud' ? Colors.blue : Colors.green,
                     fontSize: 12,
                   ),
                 ),

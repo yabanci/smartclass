@@ -80,8 +80,9 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                         prefixIcon: const Icon(Icons.person_outlined),
                         border: const OutlineInputBorder(),
                       ),
-                      validator: (v) =>
-                          v == null || v.isEmpty ? l.authFullNameRequired : null,
+                      validator: (v) => v == null || v.isEmpty
+                          ? l.authFullNameRequired
+                          : null,
                     ),
                     const SizedBox(height: 16),
                     TextFormField(
@@ -114,7 +115,8 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                         DropdownMenuItem(
                             value: 'admin', child: Text(l.authRoleAdmin)),
                         DropdownMenuItem(
-                            value: 'technician', child: Text(l.authRoleTechnician)),
+                            value: 'technician',
+                            child: Text(l.authRoleTechnician)),
                       ],
                       onChanged: (v) => setState(() => _role = v ?? 'teacher'),
                     ),
@@ -130,8 +132,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                           icon: Icon(_obscure
                               ? Icons.visibility_outlined
                               : Icons.visibility_off_outlined),
-                          onPressed: () =>
-                              setState(() => _obscure = !_obscure),
+                          onPressed: () => setState(() => _obscure = !_obscure),
                         ),
                       ),
                       validator: (v) {

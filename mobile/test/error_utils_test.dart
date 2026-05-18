@@ -5,7 +5,8 @@ import 'package:smartclass/core/utils/error_utils.dart';
 void main() {
   group('friendlyError', () {
     test('strips ApiException prefix', () {
-      final result = friendlyError(Exception('ApiException(200): Device offline'));
+      final result =
+          friendlyError(Exception('ApiException(200): Device offline'));
       expect(result, isNot(contains('ApiException')));
     });
 
@@ -28,7 +29,9 @@ void main() {
       final response = Response<dynamic>(
         requestOptions: RequestOptions(path: '/test'),
         statusCode: 400,
-        data: {'error': {'code': 'invalid', 'message': 'Name is required'}},
+        data: {
+          'error': {'code': 'invalid', 'message': 'Name is required'}
+        },
       );
       final e = DioException(
         requestOptions: RequestOptions(path: '/test'),

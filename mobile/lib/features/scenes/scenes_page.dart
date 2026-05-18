@@ -121,8 +121,7 @@ class _SceneCard extends ConsumerWidget {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color:
-                    Theme.of(context).colorScheme.primaryContainer,
+                color: Theme.of(context).colorScheme.primaryContainer,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Icon(Icons.auto_awesome,
@@ -134,16 +133,14 @@ class _SceneCard extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(scene.name,
-                      style:
-                          const TextStyle(fontWeight: FontWeight.w600)),
+                      style: const TextStyle(fontWeight: FontWeight.w600)),
                   // B-204: use l10n key with placeholder for step count
                   Text(l.scenesStepCount(scene.steps.length),
-                      style: const TextStyle(
-                          fontSize: 12, color: Colors.grey)),
+                      style: const TextStyle(fontSize: 12, color: Colors.grey)),
                   if (scene.description.isNotEmpty)
                     Text(scene.description,
-                        style: const TextStyle(
-                            fontSize: 12, color: Colors.grey),
+                        style:
+                            const TextStyle(fontSize: 12, color: Colors.grey),
                         overflow: TextOverflow.ellipsis),
                 ],
               ),
@@ -167,9 +164,8 @@ class _SceneCard extends ConsumerWidget {
 
   Future<void> _runScene(BuildContext context, WidgetRef ref) async {
     try {
-      final result = await ref
-          .read(sceneListProvider(classroomId).notifier)
-          .run(scene.id);
+      final result =
+          await ref.read(sceneListProvider(classroomId).notifier).run(scene.id);
       if (context.mounted) {
         final l = AppLocalizations.of(context);
         // B-304: use l10n keys instead of hardcoded English strings
@@ -270,9 +266,8 @@ class _AddSceneSheetState extends ConsumerState<_AddSceneSheet> {
     try {
       await ref.read(sceneListProvider(widget.classroomId).notifier).create(
             name: _nameCtrl.text.trim(),
-            description: _descCtrl.text.isNotEmpty
-                ? _descCtrl.text.trim()
-                : null,
+            description:
+                _descCtrl.text.isNotEmpty ? _descCtrl.text.trim() : null,
             steps: _steps,
           );
       if (mounted) Navigator.of(context).pop();
@@ -289,9 +284,8 @@ class _AddSceneSheetState extends ConsumerState<_AddSceneSheet> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final devicesAsync =
-        ref.watch(deviceListProvider(widget.classroomId));
-    final devices = devicesAsync.valueOrNull ?? [];
+    final devicesAsync = ref.watch(deviceListProvider(widget.classroomId));
+    final devices = devicesAsync.value ?? [];
 
     return Padding(
       padding: EdgeInsets.only(
@@ -308,8 +302,8 @@ class _AddSceneSheetState extends ConsumerState<_AddSceneSheet> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(l.scenesAdd,
-                  style:
-                      const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                  style: const TextStyle(
+                      fontSize: 18, fontWeight: FontWeight.bold)),
               const SizedBox(height: 16),
               TextFormField(
                 controller: _nameCtrl,
@@ -352,8 +346,7 @@ class _AddSceneSheetState extends ConsumerState<_AddSceneSheet> {
                       children: [
                         Expanded(
                           child: DropdownButton<String>(
-                            value: devices
-                                    .any((d) => d.id == step.deviceId)
+                            value: devices.any((d) => d.id == step.deviceId)
                                 ? step.deviceId
                                 : (devices.isNotEmpty
                                     ? devices.first.id
@@ -368,8 +361,7 @@ class _AddSceneSheetState extends ConsumerState<_AddSceneSheet> {
                               if (v != null) {
                                 setState(() {
                                   _steps[idx] = SceneStep(
-                                      deviceId: v,
-                                      command: step.command);
+                                      deviceId: v, command: step.command);
                                 });
                               }
                             },
@@ -380,23 +372,21 @@ class _AddSceneSheetState extends ConsumerState<_AddSceneSheet> {
                           value: step.command,
                           underline: const SizedBox(),
                           items: _commands
-                              .map((c) => DropdownMenuItem(
-                                  value: c, child: Text(c)))
+                              .map((c) =>
+                                  DropdownMenuItem(value: c, child: Text(c)))
                               .toList(),
                           onChanged: (v) {
                             if (v != null) {
                               setState(() {
                                 _steps[idx] = SceneStep(
-                                    deviceId: step.deviceId,
-                                    command: v);
+                                    deviceId: step.deviceId, command: v);
                               });
                             }
                           },
                         ),
                         IconButton(
                           icon: const Icon(Icons.close, size: 16),
-                          onPressed: () =>
-                              setState(() => _steps.removeAt(idx)),
+                          onPressed: () => setState(() => _steps.removeAt(idx)),
                         ),
                       ],
                     ),
