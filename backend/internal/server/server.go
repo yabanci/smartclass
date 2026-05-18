@@ -96,7 +96,7 @@ func New(d Deps) *Server {
 		Registry:          metrics.Registry,
 		EnableOpenMetrics: true,
 	})
-	var metricsHandler http.Handler = inner
+	metricsHandler := inner
 	if d.Cfg.MetricsToken != "" {
 		expected := []byte(d.Cfg.MetricsToken)
 		metricsHandler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
