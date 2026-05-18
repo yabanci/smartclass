@@ -43,6 +43,7 @@ var (
 	NotificationsCreated *prometheus.CounterVec
 	ScenesRun            *prometheus.CounterVec
 	PushSends            *prometheus.CounterVec
+	AuditEntriesDropped  prometheus.Counter
 )
 
 func init() { build() }
@@ -181,6 +182,13 @@ func build() {
 		[]string{"result"},
 	)
 
+	AuditEntriesDropped = prometheus.NewCounter(
+		prometheus.CounterOpts{
+			Namespace: namespace, Subsystem: "auditlog", Name: "entries_dropped_total",
+			Help: "Audit-log entries dropped because the in-memory drain buffer was full (DB unreachable or slow).",
+		},
+	)
+
 	Registry.MustRegister(
 		HTTPRequests, HTTPDuration,
 		DBQueries, DBDuration,
@@ -189,6 +197,6 @@ func build() {
 		WSConnected, WSMessagesPublished, WSTicketInvalid,
 		AuthLogins, AuthRefresh, AuthReplayDetected,
 		NotificationsCreated, ScenesRun,
-		PushSends,
+		PushSends, AuditEntriesDropped,
 	)
 }
