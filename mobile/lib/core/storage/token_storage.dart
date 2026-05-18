@@ -6,8 +6,10 @@ class TokenStorage {
   static const _keyAccessExpiry = 'sc_access_expiry';
   static const _keyRefreshExpiry = 'sc_refresh_expiry';
 
+  // flutter_secure_storage v10 deprecates encryptedSharedPreferences:true (removal
+  // in v11). The new default uses RSA_ECB_OAEPwithSHA_256andMGF1Padding +
+  // AES_GCM_NoPadding with automatic migration of existing keys on first read.
   static const _secure = FlutterSecureStorage(
-    aOptions: AndroidOptions(encryptedSharedPreferences: true),
     iOptions: IOSOptions(accessibility: KeychainAccessibility.first_unlock),
   );
 
