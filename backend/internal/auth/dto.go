@@ -3,7 +3,10 @@ package auth
 import "time"
 
 type RegisterRequest struct {
-	Email    string  `json:"email" validate:"required,email"`
+	// max=254 (RFC 5321) runs before email so mail.ParseAddress never
+	// sees giant payloads — defense-in-depth vs quadratic-time bugs
+	// in net/mail (e.g. GO-2026-4977/4986).
+	Email    string  `json:"email" validate:"required,max=254,email"`
 	Password string  `json:"password" validate:"required,min=8,max=128"`
 	FullName string  `json:"fullName" validate:"required,min=2,max=120"`
 	Role     string  `json:"role" validate:"required,oneof=teacher admin technician"`
@@ -12,7 +15,7 @@ type RegisterRequest struct {
 }
 
 type LoginRequest struct {
-	Email    string `json:"email" validate:"required,email"`
+	Email    string `json:"email" validate:"required,max=254,email"`
 	Password string `json:"password" validate:"required"`
 }
 
