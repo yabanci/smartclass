@@ -75,6 +75,7 @@ class _WizardStepViewState extends State<WizardStepView> {
   @override
   Widget build(BuildContext context) {
     final step = widget.step;
+    final l = AppLocalizations.of(context);
 
     // progress / external_step — OAuth or async HA operation
     if (step.type == 'progress' || step.type == 'external_step') {
@@ -96,8 +97,7 @@ class _WizardStepViewState extends State<WizardStepView> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    step.description ??
-                        'Open the manufacturer\'s sign-in page, authorize access, then tap "I\'m authorized".',
+                    step.description ?? l.iotWizardOauthInstructions,
                     style: const TextStyle(fontSize: 13),
                   ),
                 ),
@@ -108,7 +108,7 @@ class _WizardStepViewState extends State<WizardStepView> {
           if (url != null) ...[
             FilledButton.icon(
               icon: const Icon(Icons.open_in_new, size: 18),
-              label: const Text('Open sign-in page'),
+              label: Text(l.iotWizardOpenSignIn),
               // B-201: await launchUrl and show snackbar on failure
               onPressed: () async {
                 final ok = await launchUrl(
@@ -117,8 +117,8 @@ class _WizardStepViewState extends State<WizardStepView> {
                 );
                 if (!ok && context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                        content: Text('Could not open sign-in page')),
+                    SnackBar(
+                        content: Text(l.iotWizardCannotOpenSignIn)),
                   );
                 }
               },
@@ -132,15 +132,15 @@ class _WizardStepViewState extends State<WizardStepView> {
                 color: Colors.orange.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: const Text(
-                'Home Assistant is processing the request. If you need to authorise manually, open Home Assistant at http://localhost:8123 and complete the setup there.',
-                style: TextStyle(fontSize: 12, color: Colors.grey),
+              child: Text(
+                l.iotWizardHassFallbackHint,
+                style: const TextStyle(fontSize: 12, color: Colors.grey),
               ),
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               icon: const Icon(Icons.open_in_browser, size: 16),
-              label: const Text('Open Home Assistant'),
+              label: Text(l.iotWizardOpenHomeAssistant),
               // B-201: same guard for fallback URL
               onPressed: () async {
                 final ok = await launchUrl(
@@ -149,8 +149,8 @@ class _WizardStepViewState extends State<WizardStepView> {
                 );
                 if (!ok && context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                        content: Text('Could not open Home Assistant')),
+                    SnackBar(
+                        content: Text(l.iotWizardCannotOpenHomeAssistant)),
                   );
                 }
               },
@@ -165,7 +165,7 @@ class _WizardStepViewState extends State<WizardStepView> {
                     height: 20,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : const Text("I'm authorized"),
+                : Text(l.iotWizardImAuthorized),
           ),
         ],
       );
@@ -180,13 +180,14 @@ class _WizardStepViewState extends State<WizardStepView> {
               color: Theme.of(context).colorScheme.error, size: 48),
           const SizedBox(height: 12),
           Text(
-            'Setup failed: ${step.reason ?? 'Unknown reason'}',
+            l.iotWizardSetupFailedReason(
+                step.reason ?? l.iotWizardUnknownReason),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 16),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Close'),
+            child: Text(l.iotWizardClose),
           ),
         ],
       );
@@ -199,10 +200,10 @@ class _WizardStepViewState extends State<WizardStepView> {
         children: [
           const Icon(Icons.check_circle, color: Colors.green, size: 48),
           const SizedBox(height: 12),
-          const Text(
-            'Integration added successfully!',
+          Text(
+            l.iotWizardIntegrationAdded,
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
           if (step.title != null) ...[
             const SizedBox(height: 8),
@@ -211,7 +212,7 @@ class _WizardStepViewState extends State<WizardStepView> {
           const SizedBox(height: 16),
           FilledButton(
             onPressed: () => widget.onSubmit({}),
-            child: const Text('Continue to devices'),
+            child: Text(l.iotWizardContinueToDevices),
           ),
         ],
       );
@@ -242,7 +243,7 @@ class _WizardStepViewState extends State<WizardStepView> {
                     height: 20,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : const Text('Next'),
+                : Text(l.iotWizardNext),
           ),
         ],
       ),

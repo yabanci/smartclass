@@ -58,8 +58,9 @@ class _AddLessonSheetState extends ConsumerState<AddLessonSheet> {
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     if (!_endAfterStart()) {
+      final l = AppLocalizations.of(context);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('End time must be after start time')),
+        SnackBar(content: Text(l.scheduleEndAfterStart)),
       );
       return;
     }

@@ -424,7 +424,7 @@ class _IntegrationPicker extends ConsumerWidget {
                         name: brand.name,
                         configFlow: true,
                       )),
-                      child: Text('Try ${brand.domains.first} anyway'),
+                      child: Text(l.iotWizardTryAnyway(brand.domains.first)),
                     ),
                 ],
               );

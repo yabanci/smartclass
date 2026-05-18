@@ -235,6 +235,16 @@ func (h *Handler) readPump(conn *websocket.Conn, c *Client) {
 	})
 	for {
 		if _, _, err := conn.NextReader(); err != nil {
+			// Successful close from the client is the happy path — silence it.
+			// Anything else (idle timeout, protocol error, mid-write hangup)
+			// is worth a WARN line for operability.
+			if !websocket.IsCloseError(err,
+				websocket.CloseNormalClosure,
+				websocket.CloseGoingAway,
+				websocket.CloseNoStatusReceived,
+			) {
+				h.log.Warn("ws: readPump exit on non-close error", zap.Error(err))
+			}
 			return
 		}
 	}

@@ -1048,11 +1048,131 @@ abstract class AppLocalizations {
   /// **'Subject is required'**
   String get scheduleSubjectRequired;
 
+  /// No description provided for @scheduleEndAfterStart.
+  ///
+  /// In en, this message translates to:
+  /// **'End time must be after start time'**
+  String get scheduleEndAfterStart;
+
   /// No description provided for @iotWizardFieldRequired.
   ///
   /// In en, this message translates to:
   /// **'{field} is required'**
   String iotWizardFieldRequired(String field);
+
+  /// No description provided for @iotWizardPickManufacturer.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a manufacturer'**
+  String get iotWizardPickManufacturer;
+
+  /// No description provided for @iotWizardCloudSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud setup'**
+  String get iotWizardCloudSetup;
+
+  /// No description provided for @iotWizardLocalNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Local network'**
+  String get iotWizardLocalNetwork;
+
+  /// No description provided for @iotWizardShowAllIntegrations.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all integrations'**
+  String get iotWizardShowAllIntegrations;
+
+  /// No description provided for @iotWizardOpenSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Open sign-in page'**
+  String get iotWizardOpenSignIn;
+
+  /// No description provided for @iotWizardCannotOpenSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open sign-in page'**
+  String get iotWizardCannotOpenSignIn;
+
+  /// No description provided for @iotWizardOpenHomeAssistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Home Assistant'**
+  String get iotWizardOpenHomeAssistant;
+
+  /// No description provided for @iotWizardCannotOpenHomeAssistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open Home Assistant'**
+  String get iotWizardCannotOpenHomeAssistant;
+
+  /// No description provided for @iotWizardClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get iotWizardClose;
+
+  /// No description provided for @iotWizardContinueToDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to devices'**
+  String get iotWizardContinueToDevices;
+
+  /// No description provided for @iotWizardNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get iotWizardNext;
+
+  /// No description provided for @iotWizardOauthInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the manufacturer\'s sign-in page, authorize access, then tap \"I\'m authorized\".'**
+  String get iotWizardOauthInstructions;
+
+  /// No description provided for @iotWizardImAuthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m authorized'**
+  String get iotWizardImAuthorized;
+
+  /// No description provided for @iotWizardHassFallbackHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Home Assistant is processing the request. If you need to authorise manually, open Home Assistant at http://localhost:8123 and complete the setup there.'**
+  String get iotWizardHassFallbackHint;
+
+  /// No description provided for @iotWizardSetupFailedReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup failed: {reason}'**
+  String iotWizardSetupFailedReason(String reason);
+
+  /// No description provided for @iotWizardUnknownReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown reason'**
+  String get iotWizardUnknownReason;
+
+  /// No description provided for @iotWizardIntegrationAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Integration added successfully!'**
+  String get iotWizardIntegrationAdded;
+
+  /// No description provided for @iotWizardTryAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Try {brand} anyway'**
+  String iotWizardTryAnyway(String brand);
+
+  /// No description provided for @homeError.
+  ///
+  /// In en, this message translates to:
+  /// **'Error: {detail}'**
+  String homeError(String detail);
 }
 
 class _AppLocalizationsDelegate

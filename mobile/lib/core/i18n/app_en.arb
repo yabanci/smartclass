@@ -180,10 +180,45 @@
   "authLoginFailed": "Login failed",
   "authEmailInvalid": "Enter a valid email",
   "scheduleSubjectRequired": "Subject is required",
+  "scheduleEndAfterStart": "End time must be after start time",
   "iotWizardFieldRequired": "{field} is required",
   "@iotWizardFieldRequired": {
     "placeholders": {
       "field": { "type": "String" }
+    }
+  },
+  "iotWizardPickManufacturer": "Pick a manufacturer",
+  "iotWizardCloudSetup": "Cloud setup",
+  "iotWizardLocalNetwork": "Local network",
+  "iotWizardShowAllIntegrations": "Show all integrations",
+  "iotWizardOpenSignIn": "Open sign-in page",
+  "iotWizardCannotOpenSignIn": "Could not open sign-in page",
+  "iotWizardOpenHomeAssistant": "Open Home Assistant",
+  "iotWizardCannotOpenHomeAssistant": "Could not open Home Assistant",
+  "iotWizardClose": "Close",
+  "iotWizardContinueToDevices": "Continue to devices",
+  "iotWizardNext": "Next",
+  "iotWizardOauthInstructions": "Open the manufacturer's sign-in page, authorize access, then tap \"I'm authorized\".",
+  "iotWizardImAuthorized": "I'm authorized",
+  "iotWizardHassFallbackHint": "Home Assistant is processing the request. If you need to authorise manually, open Home Assistant at http://localhost:8123 and complete the setup there.",
+  "iotWizardSetupFailedReason": "Setup failed: {reason}",
+  "@iotWizardSetupFailedReason": {
+    "placeholders": {
+      "reason": { "type": "String" }
+    }
+  },
+  "iotWizardUnknownReason": "Unknown reason",
+  "iotWizardIntegrationAdded": "Integration added successfully!",
+  "iotWizardTryAnyway": "Try {brand} anyway",
+  "@iotWizardTryAnyway": {
+    "placeholders": {
+      "brand": { "type": "String" }
+    }
+  },
+  "homeError": "Error: {detail}",
+  "@homeError": {
+    "placeholders": {
+      "detail": { "type": "String" }
     }
   }
 }

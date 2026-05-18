@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/i18n/app_localizations.dart';
+
 class BrandInfo {
   final String name;
   final String emoji;
@@ -71,12 +73,13 @@ class BrandPickerWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text(
-          'Pick a manufacturer',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        Text(
+          l.iotWizardPickManufacturer,
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 16),
         ...kBrands.map((brand) => Card(
@@ -86,7 +89,9 @@ class BrandPickerWidget extends StatelessWidget {
                     Text(brand.emoji, style: const TextStyle(fontSize: 28)),
                 title: Text(brand.name),
                 subtitle: Text(
-                  brand.pairing == 'cloud' ? 'Cloud setup' : 'Local network',
+                  brand.pairing == 'cloud'
+                      ? l.iotWizardCloudSetup
+                      : l.iotWizardLocalNetwork,
                   style: TextStyle(
                     color:
                         brand.pairing == 'cloud' ? Colors.blue : Colors.green,
@@ -100,7 +105,7 @@ class BrandPickerWidget extends StatelessWidget {
         const SizedBox(height: 8),
         OutlinedButton.icon(
           icon: const Icon(Icons.grid_view),
-          label: const Text('Show all integrations'),
+          label: Text(l.iotWizardShowAllIntegrations),
           onPressed: onShowAll,
         ),
       ],
