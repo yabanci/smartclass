@@ -8,6 +8,7 @@ import (
 	"net/http/httptest"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"testing"
 	"time"
 
@@ -104,6 +105,19 @@ func TestHandler_Register(t *testing.T) {
 			"password": "short",
 			"fullName": "",
 			"role":     "nobody",
+		})
+		require.Equal(t, http.StatusBadRequest, rec.Code)
+	})
+
+	t.Run("400 on oversized email rejects before mail.ParseAddress", func(t *testing.T) {
+		// Defense-in-depth vs GO-2026-4977/4986: validator must reject
+		// emails >254 chars (RFC 5321) before the quadratic email check
+		// in net/mail runs.
+		rec := doRequest(t, h, http.MethodPost, "/auth/register", map[string]any{
+			"email":    strings.Repeat("a", 300) + "@example.com",
+			"password": "password1",
+			"fullName": "Big Email",
+			"role":     "teacher",
 		})
 		require.Equal(t, http.StatusBadRequest, rec.Code)
 	})
