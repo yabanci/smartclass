@@ -515,4 +515,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get authEmailInvalid => 'Введите корректный email';
+
+  @override
+  String get scheduleSubjectRequired => 'Укажите предмет';
+
+  @override
+  String iotWizardFieldRequired(String field) {
+    return 'Поле «$field» обязательно';
+  }
 }

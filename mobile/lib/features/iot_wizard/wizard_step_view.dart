@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/i18n/app_localizations.dart';
 import '../../shared/models/hass_models.dart';
 
 /// HA sends OAuth URL wrapped in HTML inside description_placeholders,
@@ -249,6 +250,7 @@ class _WizardStepViewState extends State<WizardStepView> {
   }
 
   Widget _buildField(HassSchemaField field) {
+    final l = AppLocalizations.of(context);
     final options = field.normalizedOptions;
     final isMulti =
         field.type == 'multi_select' || (field.multiple && options.isNotEmpty);
@@ -302,7 +304,7 @@ class _WizardStepViewState extends State<WizardStepView> {
             .toList(),
         onChanged: (v) => setState(() => _values[field.name] = v),
         validator: field.required
-            ? (v) => v == null ? '${field.name} is required' : null
+            ? (v) => v == null ? l.iotWizardFieldRequired(field.name) : null
             : null,
       );
     }
@@ -347,7 +349,9 @@ class _WizardStepViewState extends State<WizardStepView> {
         }
       },
       validator: field.required
-          ? (v) => v == null || v.isEmpty ? '${field.name} is required' : null
+          ? (v) => v == null || v.isEmpty
+              ? l.iotWizardFieldRequired(field.name)
+              : null
           : null,
     );
   }

@@ -178,5 +178,12 @@
   "classroomDeleteBody": "This will remove the classroom and all its data. This cannot be undone.",
   "serverUrlMustBeHttps": "HTTPS is required in release builds",
   "authLoginFailed": "Login failed",
-  "authEmailInvalid": "Enter a valid email"
+  "authEmailInvalid": "Enter a valid email",
+  "scheduleSubjectRequired": "Subject is required",
+  "iotWizardFieldRequired": "{field} is required",
+  "@iotWizardFieldRequired": {
+    "placeholders": {
+      "field": { "type": "String" }
+    }
+  }
 }

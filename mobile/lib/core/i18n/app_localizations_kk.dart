@@ -512,4 +512,12 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get authEmailInvalid => 'Жарамды email енгізіңіз';
+
+  @override
+  String get scheduleSubjectRequired => 'Пәнді көрсетіңіз';
+
+  @override
+  String iotWizardFieldRequired(String field) {
+    return '«$field» өрісі міндетті';
+  }
 }
