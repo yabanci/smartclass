@@ -176,5 +176,7 @@
   "classroomNameLabel": "Name",
   "classroomDeleteTitle": "Delete classroom?",
   "classroomDeleteBody": "This will remove the classroom and all its data. This cannot be undone.",
-  "serverUrlMustBeHttps": "HTTPS is required in release builds"
+  "serverUrlMustBeHttps": "HTTPS is required in release builds",
+  "authLoginFailed": "Login failed",
+  "authEmailInvalid": "Enter a valid email"
 }

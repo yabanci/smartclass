@@ -509,4 +509,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get serverUrlMustBeHttps => 'В релизной сборке требуется HTTPS';
+
+  @override
+  String get authLoginFailed => 'Не удалось войти';
+
+  @override
+  String get authEmailInvalid => 'Введите корректный email';
 }

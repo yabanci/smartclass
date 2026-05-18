@@ -32,7 +32,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         .read(authProvider.notifier)
         .login(_emailCtrl.text.trim(), _passwordCtrl.text);
     if (!success && mounted) {
-      final error = ref.read(authProvider).error ?? 'Login failed';
+      final l10n = AppLocalizations.of(context);
+      final error = ref.read(authProvider).error ?? l10n.authLoginFailed;
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(error)));
     }
@@ -100,7 +101,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       validator: (v) {
                         if (v == null || v.isEmpty) return l.authEmailRequired;
                         if (!RegExp(r'^[\w.+-]+@[\w-]+\.\w+$').hasMatch(v)) {
-                          return 'Enter a valid email';
+                          return l.authEmailInvalid;
                         }
                         return null;
                       },

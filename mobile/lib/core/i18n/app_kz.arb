@@ -176,5 +176,7 @@
   "classroomNameLabel": "Атауы",
   "classroomDeleteTitle": "Сыныпты жою?",
   "classroomDeleteBody": "Бұл сынып пен оның барлық деректерін жояды. Бұл әрекетті болдырмау мүмкін емес.",
-  "serverUrlMustBeHttps": "Шығарылым нұсқасында HTTPS қажет"
+  "serverUrlMustBeHttps": "Шығарылым нұсқасында HTTPS қажет",
+  "authLoginFailed": "Кіру сәтсіз аяқталды",
+  "authEmailInvalid": "Жарамды email енгізіңіз"
 }

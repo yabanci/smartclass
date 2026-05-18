@@ -506,4 +506,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get serverUrlMustBeHttps => 'HTTPS is required in release builds';
+
+  @override
+  String get authLoginFailed => 'Login failed';
+
+  @override
+  String get authEmailInvalid => 'Enter a valid email';
 }

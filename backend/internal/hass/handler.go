@@ -26,15 +26,22 @@ func NewHandler(svc *Service, valid *validation.Validator, bundle *i18n.Bundle) 
 }
 
 func (h *Handler) Routes(r chi.Router) {
+	// Read-only status routes — any authenticated user can view.
 	r.Get("/status", h.status)
 	r.Get("/selftest", h.selftest)
-	r.Post("/token", h.setToken)
-	r.Get("/integrations", h.integrations)
-	r.Post("/flows", h.startFlow)
-	r.Post("/flows/{id}/step", h.stepFlow)
-	r.Delete("/flows/{id}", h.abortFlow)
 	r.Get("/entities", h.entities)
-	r.Post("/adopt", h.adopt)
+
+	// Mutating / admin-only routes: token, flow management, device adoption.
+	// A teacher must not be able to replace the HA master token or adopt devices
+	// outside their classroom context — lock to admin role.
+	r.With(mw.RequireRole(h.bundle, string(user.RoleAdmin))).Group(func(r chi.Router) {
+		r.Get("/integrations", h.integrations)
+		r.Post("/token", h.setToken)
+		r.Post("/flows", h.startFlow)
+		r.Post("/flows/{id}/step", h.stepFlow)
+		r.Delete("/flows/{id}", h.abortFlow)
+		r.Post("/adopt", h.adopt)
+	})
 }
 
 func (h *Handler) selftest(w http.ResponseWriter, r *http.Request) {

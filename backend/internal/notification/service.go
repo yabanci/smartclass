@@ -85,9 +85,10 @@ func (s *Service) CreateForUser(ctx context.Context, in Input) (*Notification, e
 	if s.pusher != nil {
 		// #nosec G118 — push fan-out intentionally outlives the request scope:
 		// the HTTP 201 must return immediately while FCM round-trips complete
-		// in the background. sendPush derives a child context from ctx so the
-		// request_id propagates through logs while still enforcing the 10s cap.
-		go s.sendPush(ctx, n)
+		// in the background. context.WithoutCancel detaches from the request
+		// lifetime so HTTP handler cancellation does not abort the FCM call,
+		// while still propagating context values (request_id, trace span).
+		go s.sendPush(context.WithoutCancel(ctx), n)
 	}
 	return n, nil
 }
@@ -124,7 +125,7 @@ func (s *Service) CreateForClassroom(ctx context.Context, classroomID uuid.UUID,
 		for _, n := range items {
 			n := n // capture loop var
 			// #nosec G118 — see CreateForUser; same reasoning applies per item.
-			go s.sendPush(ctx, n)
+			go s.sendPush(context.WithoutCancel(ctx), n)
 		}
 	}
 	return items, nil
@@ -165,9 +166,10 @@ func toNotification(in Input) *Notification {
 }
 
 func (s *Service) sendPush(parentCtx context.Context, n *Notification) {
-	// Derive a child context from the request context so request_id propagates
-	// through logs. context.Background() would drop it. The 10s cap is applied
-	// here; cancel is always deferred so there is no goroutine leak.
+	// parentCtx must already be detached from the HTTP request lifetime via
+	// context.WithoutCancel so that HTTP handler cancellation does not abort
+	// the FCM call. Values (request_id, trace span) are still present.
+	// The 10s cap is applied here; cancel is always deferred — no goroutine leak.
 	ctx, cancel := context.WithTimeout(parentCtx, 10*time.Second)
 	defer cancel()
 	payload := PushPayload{
