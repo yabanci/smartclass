@@ -5,9 +5,9 @@ class AuthEndpoints {
   final ApiClient _client;
   AuthEndpoints(this._client);
 
-  Future<AuthResponse> login(String email, String password) =>
-      _client.unwrap(
-        _client.post('/auth/login', data: {'email': email, 'password': password}),
+  Future<AuthResponse> login(String email, String password) => _client.unwrap(
+        _client
+            .post('/auth/login', data: {'email': email, 'password': password}),
         (d) => AuthResponse.fromJson(d as Map<String, dynamic>),
       );
 

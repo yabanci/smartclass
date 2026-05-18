@@ -32,11 +32,11 @@ class AnalyticsEndpoints {
     String? to,
   }) =>
       _client.unwrap(
-        _client.get('/classrooms/$classroomId/analytics/usage',
-            queryParameters: {
-              if (from != null) 'from': from,
-              if (to != null) 'to': to,
-            }),
+        _client
+            .get('/classrooms/$classroomId/analytics/usage', queryParameters: {
+          if (from != null) 'from': from,
+          if (to != null) 'to': to,
+        }),
         (d) => (d as List)
             .map((e) => DeviceUsage.fromJson(e as Map<String, dynamic>))
             .toList(),
@@ -48,11 +48,11 @@ class AnalyticsEndpoints {
     String? to,
   }) =>
       _client.unwrap(
-        _client.get('/classrooms/$classroomId/analytics/energy',
-            queryParameters: {
-              if (from != null) 'from': from,
-              if (to != null) 'to': to,
-            }),
+        _client
+            .get('/classrooms/$classroomId/analytics/energy', queryParameters: {
+          if (from != null) 'from': from,
+          if (to != null) 'to': to,
+        }),
         (d) => ((d as Map<String, dynamic>)['total'] as num).toDouble(),
       );
 }

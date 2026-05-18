@@ -11,30 +11,32 @@ final scheduleEndpointsProvider = Provider<ScheduleEndpoints>(
 
 /// `true` when the week schedule displayed was loaded from cache.
 /// Keyed by classroomId.
+class ScheduleFromCacheNotifier extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void set(bool value) => state = value;
+}
+
 final scheduleFromCacheProvider =
-    StateProvider.family<bool, String>((ref, classroomId) => false);
+    NotifierProvider.family<ScheduleFromCacheNotifier, bool, String>(
+  (_) => ScheduleFromCacheNotifier(),
+);
 
-final scheduleProvider = StateNotifierProvider.family<ScheduleNotifier,
-    AsyncValue<Map<String, List<Lesson>>>, String>((ref, classroomId) {
-  return ScheduleNotifier(
-    ref.watch(scheduleEndpointsProvider),
-    classroomId,
-    ref,
-  );
-});
-
-class ScheduleNotifier
-    extends StateNotifier<AsyncValue<Map<String, List<Lesson>>>> {
-  final ScheduleEndpoints _endpoints;
+class ScheduleNotifier extends Notifier<AsyncValue<Map<String, List<Lesson>>>> {
   final String classroomId;
-  final Ref _ref;
+  late final ScheduleEndpoints _endpoints;
 
-  ScheduleNotifier(this._endpoints, this.classroomId, this._ref)
-      : super(const AsyncValue.loading()) {
-    load();
-  }
+  ScheduleNotifier(this.classroomId);
 
   String get _cacheKey => 'schedule:$classroomId';
+
+  @override
+  AsyncValue<Map<String, List<Lesson>>> build() {
+    _endpoints = ref.read(scheduleEndpointsProvider);
+    Future.microtask(load);
+    return const AsyncValue.loading();
+  }
 
   Future<void> load() async {
     state = const AsyncValue.loading();
@@ -50,7 +52,7 @@ class ScheduleNotifier
         _cacheKey,
         serialised,
       );
-      _ref.read(scheduleFromCacheProvider(classroomId).notifier).state = false;
+      ref.read(scheduleFromCacheProvider(classroomId).notifier).set(false);
       state = AsyncValue.data(week);
     } catch (e, st) {
       final entry = OfflineCache.instance.get<Map<String, List<Lesson>>>(
@@ -69,12 +71,10 @@ class ScheduleNotifier
         },
       );
       if (entry != null) {
-        _ref.read(scheduleFromCacheProvider(classroomId).notifier).state = true;
+        ref.read(scheduleFromCacheProvider(classroomId).notifier).set(true);
         state = AsyncValue.data(entry.data);
       } else {
-        _ref
-            .read(scheduleFromCacheProvider(classroomId).notifier)
-            .state = false;
+        ref.read(scheduleFromCacheProvider(classroomId).notifier).set(false);
         state = AsyncValue.error(e, st);
       }
     }
@@ -103,6 +103,11 @@ class ScheduleNotifier
     await load();
   }
 }
+
+final scheduleProvider = NotifierProvider.family<ScheduleNotifier,
+    AsyncValue<Map<String, List<Lesson>>>, String>(
+  (classroomId) => ScheduleNotifier(classroomId),
+);
 
 final currentLessonProvider =
     FutureProvider.family<Lesson?, String>((ref, classroomId) {

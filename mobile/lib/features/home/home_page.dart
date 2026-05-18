@@ -31,7 +31,8 @@ class HomePage extends ConsumerWidget {
     // Auto-select first classroom as soon as list loads
     ref.listen(classroomListProvider, (_, next) {
       next.whenData((classrooms) {
-        if (classrooms.isNotEmpty && ref.read(activeClassroomProvider) == null) {
+        if (classrooms.isNotEmpty &&
+            ref.read(activeClassroomProvider) == null) {
           ref.read(activeClassroomProvider.notifier).select(classrooms.first);
         }
       });
@@ -40,9 +41,7 @@ class HomePage extends ConsumerWidget {
     // Connect WebSocket when classroom CHANGES (not on every rebuild)
     ref.listen(activeClassroomProvider, (prev, next) {
       if (next != null && next.id != prev?.id) {
-        ref
-            .read(wsConnectionProvider.notifier)
-            .connectToClassroom(next.id);
+        ref.read(wsConnectionProvider.notifier).connectToClassroom(next.id);
       } else if (next == null) {
         ref.read(wsConnectionProvider.notifier).disconnect();
       }
@@ -122,7 +121,8 @@ class HomePage extends ConsumerWidget {
 
           Expanded(
             child: classroom == null
-                ? _EmptyState(onCreateTap: () => _showCreateDialog(context, ref))
+                ? _EmptyState(
+                    onCreateTap: () => _showCreateDialog(context, ref))
                 : _ClassroomBody(classroom: classroom),
           ),
         ],
@@ -192,11 +192,12 @@ class _EmptyState extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.meeting_room_outlined, size: 72,
-              color: kPrimary.withValues(alpha: 0.3)),
+          Icon(Icons.meeting_room_outlined,
+              size: 72, color: kPrimary.withValues(alpha: 0.3)),
           const SizedBox(height: 16),
           Text(l.homeNoClassroom,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+              style:
+                  const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
           const SizedBox(height: 8),
           Text(l.homeCreateClassroom,
               style: TextStyle(fontSize: 13, color: Colors.grey.shade500)),
@@ -266,13 +267,14 @@ class _ClassroomBody extends ConsumerWidget {
                               fontSize: 24, fontWeight: FontWeight.w800),
                         ),
                         loading: () => const SizedBox(
-                            width: 20, height: 20,
+                            width: 20,
+                            height: 20,
                             child: CircularProgressIndicator(strokeWidth: 2)),
                         error: (_, __) => const Text('—'),
                       ),
-                      if (devicesAsync.valueOrNull != null)
+                      if (devicesAsync.value != null)
                         Text(
-                          '● ${devicesAsync.valueOrNull!.where((x) => x.isOn).length} on',
+                          '● ${devicesAsync.value!.where((x) => x.isOn).length} on',
                           style: const TextStyle(fontSize: 12, color: kAccent),
                         ),
                     ],
@@ -314,7 +316,8 @@ class _ClassroomBody extends ConsumerWidget {
                           );
                         },
                         loading: () => const SizedBox(
-                            width: 20, height: 20,
+                            width: 20,
+                            height: 20,
                             child: CircularProgressIndicator(strokeWidth: 2)),
                         error: (_, __) => const Text('—'),
                       ),
@@ -336,7 +339,8 @@ class _ClassroomBody extends ConsumerWidget {
                   // B-101: use lastOrNull to get the most recent reading
                   value: sensorState.readings
                       .where((r) => r.metric == 'temperature')
-                      .lastOrNull?.value,
+                      .lastOrNull
+                      ?.value,
                   unit: '°C',
                   color: Colors.orange,
                 ),
@@ -349,7 +353,8 @@ class _ClassroomBody extends ConsumerWidget {
                   // B-101: use lastOrNull for humidity too
                   value: sensorState.readings
                       .where((r) => r.metric == 'humidity')
-                      .lastOrNull?.value,
+                      .lastOrNull
+                      ?.value,
                   unit: '%',
                   color: Colors.blue,
                 ),
@@ -408,12 +413,10 @@ class _ClassroomBody extends ConsumerWidget {
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.calendar_today,
-                        color: kPrimary, size: 16),
+                    const Icon(Icons.calendar_today, color: kPrimary, size: 16),
                     const SizedBox(width: 8),
                     Text(l.homeCurrentLesson,
-                        style: const TextStyle(
-                            fontWeight: FontWeight.w700)),
+                        style: const TextStyle(fontWeight: FontWeight.w700)),
                   ],
                 ),
                 const SizedBox(height: 12),
@@ -425,26 +428,22 @@ class _ClassroomBody extends ConsumerWidget {
                             color: kAccent.withValues(alpha: 0.08),
                             borderRadius: BorderRadius.circular(12),
                             border: const Border(
-                              left: BorderSide(
-                                  color: kAccent, width: 4),
+                              left: BorderSide(color: kAccent, width: 4),
                             ),
                           ),
                           child: Column(
-                            crossAxisAlignment:
-                                CrossAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
                                 lesson.subject,
                                 style: const TextStyle(
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: 15),
+                                    fontWeight: FontWeight.w700, fontSize: 15),
                               ),
                               const SizedBox(height: 4),
                               Text(
                                 '${lesson.startsAt} – ${lesson.endsAt}',
                                 style: const TextStyle(
-                                    fontSize: 12,
-                                    color: Colors.grey),
+                                    fontSize: 12, color: Colors.grey),
                               ),
                             ],
                           ),
@@ -493,14 +492,11 @@ class _SensorCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(label,
-                  style: const TextStyle(
-                      fontSize: 11, color: Colors.grey)),
+                  style: const TextStyle(fontSize: 11, color: Colors.grey)),
               Text(
-                value != null
-                    ? '${value!.toStringAsFixed(1)}$unit'
-                    : '—',
-                style: const TextStyle(
-                    fontSize: 20, fontWeight: FontWeight.w800),
+                value != null ? '${value!.toStringAsFixed(1)}$unit' : '—',
+                style:
+                    const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
               ),
             ],
           ),

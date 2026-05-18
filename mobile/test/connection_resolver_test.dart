@@ -17,7 +17,8 @@ void main() {
     });
 
     // C-016: local unreachable + remote unreachable → Unreachable mode.
-    test('unreachable mode when localUrl is unreachable and remote is down', () async {
+    test('unreachable mode when localUrl is unreachable and remote is down',
+        () async {
       SharedPreferences.setMockInitialValues({
         'local_server_url': 'http://192.168.99.99:9999',
       });
@@ -41,8 +42,7 @@ void main() {
 
     test('ConnectionState.isLocal false for remote mode', () {
       const s = ConnectionState(
-          mode: ConnectionMode.remote,
-          baseUrl: 'http://localhost:8080/api/v1');
+          mode: ConnectionMode.remote, baseUrl: 'http://localhost:8080/api/v1');
       expect(s.isLocal, isFalse);
     });
 

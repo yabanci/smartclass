@@ -36,8 +36,7 @@ class AnalyticsQuery {
           to == other.to;
 
   @override
-  int get hashCode =>
-      Object.hash(classroomId, metric, bucket, from, to);
+  int get hashCode => Object.hash(classroomId, metric, bucket, from, to);
 }
 
 final sensorSeriesProvider =
@@ -61,7 +60,8 @@ final deviceUsageProvider =
       );
 });
 
-final energyProvider = FutureProvider.family<double, String>((ref, classroomId) {
+final energyProvider =
+    FutureProvider.family<double, String>((ref, classroomId) {
   final from =
       DateTime.now().subtract(const Duration(days: 7)).toIso8601String();
   return ref.watch(analyticsEndpointsProvider).energy(

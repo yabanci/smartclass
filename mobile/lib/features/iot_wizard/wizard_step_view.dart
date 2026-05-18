@@ -10,7 +10,8 @@ String? _extractOAuthHref(Map<String, String>? placeholders) {
   if (placeholders == null) return null;
   // Also check direct 'url' key first
   if (placeholders['url'] != null) return placeholders['url'];
-  final hrefRe = RegExp(r'''href\s*=\s*["']([^"']+)["']''', caseSensitive: false);
+  final hrefRe =
+      RegExp(r'''href\s*=\s*["']([^"']+)["']''', caseSensitive: false);
   for (final v in placeholders.values) {
     final m = hrefRe.firstMatch(v);
     if (m != null) return m.group(1);
@@ -159,7 +160,8 @@ class _WizardStepViewState extends State<WizardStepView> {
             onPressed: widget.loading ? null : () => widget.onOauthDone?.call(),
             child: widget.loading
                 ? const SizedBox(
-                    width: 20, height: 20,
+                    width: 20,
+                    height: 20,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
                 : const Text("I'm authorized"),
@@ -223,8 +225,7 @@ class _WizardStepViewState extends State<WizardStepView> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (step.description != null) ...[
-            Text(step.description!,
-                style: const TextStyle(color: Colors.grey)),
+            Text(step.description!, style: const TextStyle(color: Colors.grey)),
             const SizedBox(height: 12),
           ],
           ...schema.map((field) => Padding(
@@ -258,8 +259,7 @@ class _WizardStepViewState extends State<WizardStepView> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(field.name,
-              style: const TextStyle(fontWeight: FontWeight.w500)),
+          Text(field.name, style: const TextStyle(fontWeight: FontWeight.w500)),
           ...options.map((opt) => CheckboxListTile(
                 dense: true,
                 contentPadding: EdgeInsets.zero,
@@ -318,8 +318,9 @@ class _WizardStepViewState extends State<WizardStepView> {
     }
 
     // numeric
-    final isNumeric =
-        field.type == 'integer' || field.type == 'number' || field.type == 'float';
+    final isNumeric = field.type == 'integer' ||
+        field.type == 'number' ||
+        field.type == 'float';
 
     // password/secret/token
     final isPassword = field.name.toLowerCase().contains('password') ||
@@ -328,7 +329,8 @@ class _WizardStepViewState extends State<WizardStepView> {
 
     return TextFormField(
       initialValue: _values[field.name]?.toString() ??
-          field.defaultValue?.toString() ?? '',
+          field.defaultValue?.toString() ??
+          '',
       obscureText: isPassword,
       keyboardType: isNumeric
           ? const TextInputType.numberWithOptions(decimal: true)

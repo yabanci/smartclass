@@ -56,7 +56,9 @@ class WsClient {
       return;
     }
     // No-op if already connected to the same room with the same base.
-    if (_wsBaseUrl == wsBaseUrl && _classroomId == classroomId && _channel != null) {
+    if (_wsBaseUrl == wsBaseUrl &&
+        _classroomId == classroomId &&
+        _channel != null) {
       return;
     }
 
@@ -90,8 +92,7 @@ class WsClient {
     }
   }
 
-  static String _buildUrl(
-      String wsBaseUrl, String classroomId, String ticket) {
+  static String _buildUrl(String wsBaseUrl, String classroomId, String ticket) {
     // V-6: user:<id>:notifications topic is omitted — the backend's
     // authorizeTopics() auto-adds it from the ticket's UserID claim, so
     // sending it explicitly from the client is redundant and leaks the userId

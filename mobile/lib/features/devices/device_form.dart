@@ -26,7 +26,12 @@ class _DeviceFormSheetState extends ConsumerState<DeviceFormSheet> {
   bool _saving = false;
 
   static const _types = [
-    'switch', 'light', 'climate', 'fan', 'cover', 'sensor'
+    'switch',
+    'light',
+    'climate',
+    'fan',
+    'cover',
+    'sensor'
   ];
 
   @override
@@ -60,7 +65,8 @@ class _DeviceFormSheetState extends ConsumerState<DeviceFormSheet> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(friendlyError(e)), backgroundColor: Colors.red),
+          SnackBar(
+              content: Text(friendlyError(e)), backgroundColor: Colors.red),
         );
       }
     } finally {
@@ -86,7 +92,8 @@ class _DeviceFormSheetState extends ConsumerState<DeviceFormSheet> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(l.devicesAdd,
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                  style: const TextStyle(
+                      fontSize: 18, fontWeight: FontWeight.bold)),
               const SizedBox(height: 16),
               TextFormField(
                 controller: _nameCtrl,
@@ -94,8 +101,9 @@ class _DeviceFormSheetState extends ConsumerState<DeviceFormSheet> {
                   labelText: l.devicesName,
                   border: const OutlineInputBorder(),
                 ),
-                validator: (v) =>
-                    v == null || v.isEmpty ? '${l.devicesName} is required' : null,
+                validator: (v) => v == null || v.isEmpty
+                    ? '${l.devicesName} is required'
+                    : null,
               ),
               const SizedBox(height: 12),
               DropdownButtonFormField<String>(

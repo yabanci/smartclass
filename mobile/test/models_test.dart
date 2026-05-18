@@ -55,36 +55,64 @@ void main() {
 
     test('isOn true for status=on', () {
       final d = Device.fromJson({
-        'id': 'd', 'classroomId': 'c', 'name': 'n',
-        'type': 'switch', 'brand': 'b', 'driver': 'd',
-        'status': 'on', 'online': false, 'createdAt': '', 'updatedAt': '',
+        'id': 'd',
+        'classroomId': 'c',
+        'name': 'n',
+        'type': 'switch',
+        'brand': 'b',
+        'driver': 'd',
+        'status': 'on',
+        'online': false,
+        'createdAt': '',
+        'updatedAt': '',
       });
       expect(d.isOn, isTrue);
     });
 
     test('isOn true for status=open', () {
       final d = Device.fromJson({
-        'id': 'd', 'classroomId': 'c', 'name': 'n',
-        'type': 'cover', 'brand': 'b', 'driver': 'd',
-        'status': 'open', 'online': true, 'createdAt': '', 'updatedAt': '',
+        'id': 'd',
+        'classroomId': 'c',
+        'name': 'n',
+        'type': 'cover',
+        'brand': 'b',
+        'driver': 'd',
+        'status': 'open',
+        'online': true,
+        'createdAt': '',
+        'updatedAt': '',
       });
       expect(d.isOn, isTrue);
     });
 
     test('isOn false for status=unknown', () {
       final d = Device.fromJson({
-        'id': 'd', 'classroomId': 'c', 'name': 'n',
-        'type': 'switch', 'brand': 'b', 'driver': 'd',
-        'status': 'unknown', 'online': false, 'createdAt': '', 'updatedAt': '',
+        'id': 'd',
+        'classroomId': 'c',
+        'name': 'n',
+        'type': 'switch',
+        'brand': 'b',
+        'driver': 'd',
+        'status': 'unknown',
+        'online': false,
+        'createdAt': '',
+        'updatedAt': '',
       });
       expect(d.isOn, isFalse);
     });
 
     test('copyWith preserves unchanged fields', () {
       final d = Device.fromJson({
-        'id': 'd', 'classroomId': 'c', 'name': 'Old',
-        'type': 'light', 'brand': 'b', 'driver': 'd',
-        'status': 'off', 'online': false, 'createdAt': '', 'updatedAt': '',
+        'id': 'd',
+        'classroomId': 'c',
+        'name': 'Old',
+        'type': 'light',
+        'brand': 'b',
+        'driver': 'd',
+        'status': 'off',
+        'online': false,
+        'createdAt': '',
+        'updatedAt': '',
       });
       final d2 = d.copyWith(name: 'New');
       expect(d2.name, 'New');
@@ -112,8 +140,12 @@ void main() {
     // C-009: description is non-nullable String; null from JSON maps to ''.
     test('maps null description to empty string', () {
       final c = Classroom.fromJson({
-        'id': 'c', 'name': 'n', 'description': null,
-        'createdBy': 'u', 'createdAt': '', 'updatedAt': '',
+        'id': 'c',
+        'name': 'n',
+        'description': null,
+        'createdBy': 'u',
+        'createdAt': '',
+        'updatedAt': '',
       });
       expect(c.description, '');
     });
@@ -180,17 +212,25 @@ void main() {
   group('AppNotification', () {
     test('isRead false when readAt is null', () {
       final n = AppNotification.fromJson({
-        'id': 'n1', 'userId': 'u1', 'type': 'info',
-        'title': 'Hi', 'message': 'There', 'createdAt': '',
+        'id': 'n1',
+        'userId': 'u1',
+        'type': 'info',
+        'title': 'Hi',
+        'message': 'There',
+        'createdAt': '',
       });
       expect(n.isRead, isFalse);
     });
 
     test('isRead true when readAt is set', () {
       final n = AppNotification.fromJson({
-        'id': 'n1', 'userId': 'u1', 'type': 'warning',
-        'title': 'Hi', 'message': 'There',
-        'readAt': '2024-01-02T00:00:00Z', 'createdAt': '',
+        'id': 'n1',
+        'userId': 'u1',
+        'type': 'warning',
+        'title': 'Hi',
+        'message': 'There',
+        'readAt': '2024-01-02T00:00:00Z',
+        'createdAt': '',
       });
       expect(n.isRead, isTrue);
     });
@@ -198,8 +238,12 @@ void main() {
     test('parses all three types', () {
       for (final t in ['info', 'warning', 'error']) {
         final n = AppNotification.fromJson({
-          'id': 'n', 'userId': 'u', 'type': t,
-          'title': t, 'message': t, 'createdAt': '',
+          'id': 'n',
+          'userId': 'u',
+          'type': t,
+          'title': t,
+          'message': t,
+          'createdAt': '',
         });
         expect(n.type, t);
       }
@@ -264,8 +308,7 @@ void main() {
       });
       // Should not throw, and should coerce to string
       expect(step.descriptionPlaceholders?['count'], '3');
-      expect(step.descriptionPlaceholders?['link_left'],
-          contains('href'));
+      expect(step.descriptionPlaceholders?['link_left'], contains('href'));
     });
   });
 
@@ -273,7 +316,8 @@ void main() {
   group('HassSchemaField.normalizedOptions', () {
     test('flat string array', () {
       final f = HassSchemaField.fromJson({
-        'name': 'region', 'type': 'select',
+        'name': 'region',
+        'type': 'select',
         'options': ['cn', 'sg', 'us'],
       });
       expect(f.normalizedOptions.length, 3);
@@ -283,7 +327,8 @@ void main() {
 
     test('dict {"cn": "China"}', () {
       final f = HassSchemaField.fromJson({
-        'name': 'server', 'type': 'select',
+        'name': 'server',
+        'type': 'select',
         'options': {'cn': 'China', 'sg': 'Singapore'},
       });
       final opts = f.normalizedOptions;
@@ -292,8 +337,12 @@ void main() {
 
     test('array-of-pairs [["cn","China"]]', () {
       final f = HassSchemaField.fromJson({
-        'name': 'zone', 'type': 'select',
-        'options': [['cn', 'China'], ['sg', 'Singapore']],
+        'name': 'zone',
+        'type': 'select',
+        'options': [
+          ['cn', 'China'],
+          ['sg', 'Singapore']
+        ],
       });
       expect(f.normalizedOptions.first.$1, 'cn');
       expect(f.normalizedOptions.first.$2, 'China');
@@ -301,7 +350,8 @@ void main() {
 
     test('array-of-objects [{value, label}]', () {
       final f = HassSchemaField.fromJson({
-        'name': 'area', 'type': 'select',
+        'name': 'area',
+        'type': 'select',
         'options': [
           {'value': 'living_room', 'label': 'Living Room'},
         ],
@@ -330,7 +380,9 @@ void main() {
 
     test('parses error response with error object', () {
       final env = ApiEnvelope.fromJson(
-        {'error': {'code': 'not_found', 'message': 'Not found'}},
+        {
+          'error': {'code': 'not_found', 'message': 'Not found'}
+        },
         (d) => d as String,
       );
       expect(env.ok, isFalse);

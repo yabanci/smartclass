@@ -55,13 +55,22 @@ class AuthState {
       );
 }
 
-class AuthNotifier extends StateNotifier<AuthState> {
-  final AuthEndpoints _auth;
-  final UserEndpoints _users;
-  final TokenStorage _storage;
+class AuthNotifier extends Notifier<AuthState> {
+  late final AuthEndpoints _auth;
+  late final UserEndpoints _users;
+  late final TokenStorage _storage;
 
-  AuthNotifier(this._auth, this._users, this._storage)
-      : super(const AuthState());
+  @override
+  AuthState build() {
+    _auth = ref.read(authEndpointsProvider);
+    _users = ref.read(userEndpointsProvider);
+    _storage = ref.read(tokenStorageProvider);
+    // Wire logout so expired tokens redirect to login
+    ref.read(apiClientProvider).setLogoutCallback(() async {
+      await forceLogout();
+    });
+    return const AuthState();
+  }
 
   Future<void> init() async {
     final token = await _storage.getAccessToken();
@@ -162,15 +171,6 @@ class AuthNotifier extends StateNotifier<AuthState> {
   }
 }
 
-final authProvider = StateNotifierProvider<AuthNotifier, AuthState>((ref) {
-  final notifier = AuthNotifier(
-    ref.read(authEndpointsProvider),
-    ref.read(userEndpointsProvider),
-    ref.read(tokenStorageProvider),
-  );
-  // Wire logout so expired tokens redirect to login
-  ref.read(apiClientProvider).setLogoutCallback(() async {
-    await notifier.forceLogout();
-  });
-  return notifier;
-});
+final authProvider = NotifierProvider<AuthNotifier, AuthState>(
+  AuthNotifier.new,
+);

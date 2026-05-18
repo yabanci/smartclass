@@ -63,11 +63,17 @@ class _IotWizardPageState extends ConsumerState<IotWizardPage> {
   }
 
   Future<void> _startFlow(String handler) async {
-    _safeSetState(() { _loading = true; _error = null; });
+    _safeSetState(() {
+      _loading = true;
+      _error = null;
+    });
     try {
       final step = await ref.read(hassEndpointsProvider).startFlow(handler);
       _flowId = step.flowId;
-      _safeSetState(() { _currentStep = step; _state = _WizardState.wizard; });
+      _safeSetState(() {
+        _currentStep = step;
+        _state = _WizardState.wizard;
+      });
     } catch (e) {
       _safeSetState(() => _error = friendlyError(e));
     } finally {
@@ -78,9 +84,13 @@ class _IotWizardPageState extends ConsumerState<IotWizardPage> {
   Future<void> _submitStep(Map<String, dynamic> data) async {
     final flowId = _flowId;
     if (flowId == null) return;
-    _safeSetState(() { _loading = true; _error = null; });
+    _safeSetState(() {
+      _loading = true;
+      _error = null;
+    });
     try {
-      final step = await ref.read(hassEndpointsProvider).submitStep(flowId, data);
+      final step =
+          await ref.read(hassEndpointsProvider).submitStep(flowId, data);
       if (step.type == 'create_entry') {
         ref.invalidate(hassEntitiesProvider);
         _safeSetState(() {
@@ -106,7 +116,10 @@ class _IotWizardPageState extends ConsumerState<IotWizardPage> {
       } catch (_) {}
       _flowId = null;
     }
-    _safeSetState(() { _currentStep = null; _state = _WizardState.pickBrand; });
+    _safeSetState(() {
+      _currentStep = null;
+      _state = _WizardState.pickBrand;
+    });
   }
 
   Future<void> _adoptEntity(HassEntity entity) async {
@@ -140,7 +153,8 @@ class _IotWizardPageState extends ConsumerState<IotWizardPage> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(friendlyError(e)), backgroundColor: Colors.red),
+          SnackBar(
+              content: Text(friendlyError(e)), backgroundColor: Colors.red),
         );
       }
     } finally {
@@ -175,15 +189,15 @@ class _IotWizardPageState extends ConsumerState<IotWizardPage> {
 
   Widget _buildBody() {
     return ref.watch(hassStatusProvider).when(
-      loading: () => const LoadingIndicator(),
-      error: (e, _) => ErrorView(message: friendlyError(e)),
-      data: (status) {
-        if (!status.configured || !status.onboarded) {
-          return _buildTokenSetup(status);
-        }
-        return _buildWizardContent();
-      },
-    );
+          loading: () => const LoadingIndicator(),
+          error: (e, _) => ErrorView(message: friendlyError(e)),
+          data: (status) {
+            if (!status.configured || !status.onboarded) {
+              return _buildTokenSetup(status);
+            }
+            return _buildWizardContent();
+          },
+        );
   }
 
   Widget _buildTokenSetup(HassStatus status) {
@@ -229,8 +243,7 @@ class _IotWizardPageState extends ConsumerState<IotWizardPage> {
           if (_error != null)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
-              child: Text(_error!,
-                  style: const TextStyle(color: Colors.red)),
+              child: Text(_error!, style: const TextStyle(color: Colors.red)),
             ),
           FilledButton(
             onPressed: _loading ? null : _saveToken,
@@ -282,9 +295,7 @@ class _IotWizardPageState extends ConsumerState<IotWizardPage> {
                 child: Padding(
                   padding: const EdgeInsets.all(16),
                   child: Text(
-                    brand.pairing == 'cloud'
-                        ? l.hassCloudHint
-                        : l.hassLanHint,
+                    brand.pairing == 'cloud' ? l.hassCloudHint : l.hassLanHint,
                   ),
                 ),
               ),
@@ -292,8 +303,8 @@ class _IotWizardPageState extends ConsumerState<IotWizardPage> {
               if (_error != null)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
-                  child: Text(_error!,
-                      style: const TextStyle(color: Colors.red)),
+                  child:
+                      Text(_error!, style: const TextStyle(color: Colors.red)),
                 ),
               _IntegrationPicker(
                 brand: brand,
@@ -302,7 +313,8 @@ class _IotWizardPageState extends ConsumerState<IotWizardPage> {
               ),
               const SizedBox(height: 8),
               TextButton(
-                onPressed: () => setState(() => _state = _WizardState.pickBrand),
+                onPressed: () =>
+                    setState(() => _state = _WizardState.pickBrand),
                 child: Text(l.hassPickBrand),
               ),
             ],
@@ -339,8 +351,7 @@ class _IotWizardPageState extends ConsumerState<IotWizardPage> {
               ),
               if (_error != null) ...[
                 const SizedBox(height: 12),
-                Text(_error!,
-                    style: const TextStyle(color: Colors.red)),
+                Text(_error!, style: const TextStyle(color: Colors.red)),
               ],
               const SizedBox(height: 12),
               TextButton(
@@ -390,60 +401,59 @@ class _IntegrationPicker extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     return ref.watch(hassIntegrationsProvider).when(
-      loading: () => const LoadingIndicator(),
-      error: (e, _) => ErrorView(message: friendlyError(e)),
-      data: (handlers) {
-        final matching = handlers
-            .where((h) => brand.domains.contains(h.domain))
-            .toList();
+          loading: () => const LoadingIndicator(),
+          error: (e, _) => ErrorView(message: friendlyError(e)),
+          data: (handlers) {
+            final matching = handlers
+                .where((h) => brand.domains.contains(h.domain))
+                .toList();
 
-        if (matching.isEmpty) {
-          return Column(
-            children: [
-              Text(
-                l.hassBrandNotAvailable,
-                style: const TextStyle(color: Colors.grey),
-              ),
-              const SizedBox(height: 8),
-              // B-006 / B-207: guard against empty domains list
-              if (brand.domains.isNotEmpty)
-                OutlinedButton(
-                  onPressed: () => onSelected(HassFlowHandler(
-                    domain: brand.domains.first,
-                    name: brand.name,
-                    configFlow: true,
-                  )),
-                  child: Text('Try ${brand.domains.first} anyway'),
-                ),
-            ],
-          );
-        }
-
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: matching
-              .map((h) => Card(
-                    margin: const EdgeInsets.only(bottom: 8),
-                    child: ListTile(
-                      title: Text(h.name),
-                      subtitle: h.iotClass != null
-                          ? Text(h.iotClass!)
-                          : null,
-                      trailing: loading
-                          ? const SizedBox(
-                              width: 20,
-                              height: 20,
-                              child:
-                                  CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : const Icon(Icons.arrow_forward),
-                      onTap: loading ? null : () => onSelected(h),
+            if (matching.isEmpty) {
+              return Column(
+                children: [
+                  Text(
+                    l.hassBrandNotAvailable,
+                    style: const TextStyle(color: Colors.grey),
+                  ),
+                  const SizedBox(height: 8),
+                  // B-006 / B-207: guard against empty domains list
+                  if (brand.domains.isNotEmpty)
+                    OutlinedButton(
+                      onPressed: () => onSelected(HassFlowHandler(
+                        domain: brand.domains.first,
+                        name: brand.name,
+                        configFlow: true,
+                      )),
+                      child: Text('Try ${brand.domains.first} anyway'),
                     ),
-                  ))
-              .toList(),
+                ],
+              );
+            }
+
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: matching
+                  .map((h) => Card(
+                        margin: const EdgeInsets.only(bottom: 8),
+                        child: ListTile(
+                          title: Text(h.name),
+                          subtitle:
+                              h.iotClass != null ? Text(h.iotClass!) : null,
+                          trailing: loading
+                              ? const SizedBox(
+                                  width: 20,
+                                  height: 20,
+                                  child:
+                                      CircularProgressIndicator(strokeWidth: 2),
+                                )
+                              : const Icon(Icons.arrow_forward),
+                          onTap: loading ? null : () => onSelected(h),
+                        ),
+                      ))
+                  .toList(),
+            );
+          },
         );
-      },
-    );
   }
 }
 
@@ -479,44 +489,43 @@ class _AllIntegrationsPicker extends ConsumerWidget {
         ),
         Expanded(
           child: ref.watch(hassIntegrationsProvider).when(
-            loading: () => const LoadingIndicator(),
-            error: (e, _) => ErrorView(message: friendlyError(e)),
-            data: (handlers) {
-              final filtered = searchQuery.isEmpty
-                  ? handlers
-                  : handlers
-                      .where((h) =>
-                          h.name
-                              .toLowerCase()
-                              .contains(searchQuery.toLowerCase()) ||
-                          h.domain
-                              .toLowerCase()
-                              .contains(searchQuery.toLowerCase()))
-                      .toList();
+                loading: () => const LoadingIndicator(),
+                error: (e, _) => ErrorView(message: friendlyError(e)),
+                data: (handlers) {
+                  final filtered = searchQuery.isEmpty
+                      ? handlers
+                      : handlers
+                          .where((h) =>
+                              h.name
+                                  .toLowerCase()
+                                  .contains(searchQuery.toLowerCase()) ||
+                              h.domain
+                                  .toLowerCase()
+                                  .contains(searchQuery.toLowerCase()))
+                          .toList();
 
-              return ListView.separated(
-                itemCount: filtered.length,
-                separatorBuilder: (_, __) =>
-                    const Divider(height: 1),
-                itemBuilder: (context, i) {
-                  final h = filtered[i];
-                  return ListTile(
-                    title: Text(h.name),
-                    subtitle: Text(h.domain),
-                    trailing: loading
-                        ? const SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(
-                                strokeWidth: 2),
-                          )
-                        : const Icon(Icons.arrow_forward),
-                    onTap: loading ? null : () => onSelected(h),
+                  return ListView.separated(
+                    itemCount: filtered.length,
+                    separatorBuilder: (_, __) => const Divider(height: 1),
+                    itemBuilder: (context, i) {
+                      final h = filtered[i];
+                      return ListTile(
+                        title: Text(h.name),
+                        subtitle: Text(h.domain),
+                        trailing: loading
+                            ? const SizedBox(
+                                width: 20,
+                                height: 20,
+                                child:
+                                    CircularProgressIndicator(strokeWidth: 2),
+                              )
+                            : const Icon(Icons.arrow_forward),
+                        onTap: loading ? null : () => onSelected(h),
+                      );
+                    },
                   );
                 },
-              );
-            },
-          ),
+              ),
         ),
       ],
     );
@@ -551,78 +560,72 @@ class _EntitiesView extends ConsumerWidget {
         ),
         Expanded(
           child: ref.watch(hassEntitiesProvider).when(
-            loading: () => const LoadingIndicator(),
-            error: (e, _) => ErrorView(message: friendlyError(e)),
-            data: (entities) {
-              if (entities.isEmpty) {
-                return Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(32),
-                    child: Text(
-                      l.hassNoEntities,
-                      style: const TextStyle(color: Colors.grey),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                );
-              }
-
-              return ListView.separated(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                itemCount: entities.length,
-                separatorBuilder: (_, __) =>
-                    const SizedBox(height: 8),
-                itemBuilder: (context, i) {
-                  final entity = entities[i];
-                  return Card(
-                    child: ListTile(
-                      leading: CircleAvatar(
-                        backgroundColor: entity.online
-                            ? Colors.green.withValues(alpha: 0.2)
-                            : Colors.grey.withValues(alpha: 0.2),
-                        child: Icon(
-                          entity.online
-                              ? Icons.check_circle_outline
-                              : Icons.circle_outlined,
-                          color: entity.online
-                              ? Colors.green
-                              : Colors.grey,
-                          size: 20,
+                loading: () => const LoadingIndicator(),
+                error: (e, _) => ErrorView(message: friendlyError(e)),
+                data: (entities) {
+                  if (entities.isEmpty) {
+                    return Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(32),
+                        child: Text(
+                          l.hassNoEntities,
+                          style: const TextStyle(color: Colors.grey),
+                          textAlign: TextAlign.center,
                         ),
                       ),
-                      title: Text(entity.displayName),
-                      subtitle: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(entity.entityId,
-                              style:
-                                  const TextStyle(fontSize: 11)),
-                          Text(
-                              l.iotWizardEntityState(entity.state),
-                              style: const TextStyle(
-                                  fontSize: 11,
-                                  color: Colors.grey)),
-                        ],
-                      ),
-                      trailing: loading
-                          ? const SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: CircularProgressIndicator(
-                                  strokeWidth: 2),
-                            )
-                          : FilledButton.tonal(
-                              onPressed: () => onAdopt(entity),
-                              child: Text(l.hassAddToClassroom,
-                                  style: const TextStyle(fontSize: 12)),
+                    );
+                  }
+
+                  return ListView.separated(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    itemCount: entities.length,
+                    separatorBuilder: (_, __) => const SizedBox(height: 8),
+                    itemBuilder: (context, i) {
+                      final entity = entities[i];
+                      return Card(
+                        child: ListTile(
+                          leading: CircleAvatar(
+                            backgroundColor: entity.online
+                                ? Colors.green.withValues(alpha: 0.2)
+                                : Colors.grey.withValues(alpha: 0.2),
+                            child: Icon(
+                              entity.online
+                                  ? Icons.check_circle_outline
+                                  : Icons.circle_outlined,
+                              color: entity.online ? Colors.green : Colors.grey,
+                              size: 20,
                             ),
-                      isThreeLine: true,
-                    ),
+                          ),
+                          title: Text(entity.displayName),
+                          subtitle: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(entity.entityId,
+                                  style: const TextStyle(fontSize: 11)),
+                              Text(l.iotWizardEntityState(entity.state),
+                                  style: const TextStyle(
+                                      fontSize: 11, color: Colors.grey)),
+                            ],
+                          ),
+                          trailing: loading
+                              ? const SizedBox(
+                                  width: 20,
+                                  height: 20,
+                                  child:
+                                      CircularProgressIndicator(strokeWidth: 2),
+                                )
+                              : FilledButton.tonal(
+                                  onPressed: () => onAdopt(entity),
+                                  child: Text(l.hassAddToClassroom,
+                                      style: const TextStyle(fontSize: 12)),
+                                ),
+                          isThreeLine: true,
+                        ),
+                      );
+                    },
                   );
                 },
-              );
-            },
-          ),
+              ),
         ),
       ],
     );

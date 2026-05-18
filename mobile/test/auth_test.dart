@@ -22,15 +22,18 @@ void main() {
       await tester.pumpWidget(testApp(const LoginPage()));
       await tester.pumpAndSettle();
 
-      await tester.enterText(find.byKey(const Key('email_field')), 'notanemail');
-      await tester.enterText(find.byKey(const Key('password_field')), 'pass123');
+      await tester.enterText(
+          find.byKey(const Key('email_field')), 'notanemail');
+      await tester.enterText(
+          find.byKey(const Key('password_field')), 'pass123');
       await tester.tap(find.byType(FilledButton).first);
       await tester.pump();
 
       expect(find.text('Enter a valid email'), findsOneWidget);
     });
 
-    testWidgets('shows password required when only email filled', (tester) async {
+    testWidgets('shows password required when only email filled',
+        (tester) async {
       await tester.pumpWidget(testApp(const LoginPage()));
       await tester.pumpAndSettle();
 

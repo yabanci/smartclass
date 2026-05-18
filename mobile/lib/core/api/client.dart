@@ -110,8 +110,10 @@ class ApiClient {
       final newAccessExpiresAt = tokensMap['accessExpiresAt'] as String?;
       final newRefreshExpiresAt = tokensMap['refreshExpiresAt'] as String?;
 
-      if (newAccessToken == null || newRefreshToken == null ||
-          newAccessExpiresAt == null || newRefreshExpiresAt == null) {
+      if (newAccessToken == null ||
+          newRefreshToken == null ||
+          newAccessExpiresAt == null ||
+          newRefreshExpiresAt == null) {
         await _logout();
         return null;
       }
@@ -150,7 +152,10 @@ class ApiClient {
       queryParameters: req.queryParameters,
       options: Options(
         method: req.method,
-        headers: {...req.headers, if (token != null) 'Authorization': 'Bearer $token'},
+        headers: {
+          ...req.headers,
+          if (token != null) 'Authorization': 'Bearer $token'
+        },
       ),
     );
   }
@@ -179,11 +184,16 @@ class ApiClient {
     return envelope.data as T;
   }
 
-  Future<Response> get(String path, {Map<String, dynamic>? queryParameters, Options? options}) =>
+  Future<Response> get(String path,
+          {Map<String, dynamic>? queryParameters, Options? options}) =>
       _dio.get(path, queryParameters: queryParameters, options: options);
 
-  Future<Response> post(String path, {dynamic data, Map<String, dynamic>? queryParameters, Options? options}) =>
-      _dio.post(path, data: data, queryParameters: queryParameters, options: options);
+  Future<Response> post(String path,
+          {dynamic data,
+          Map<String, dynamic>? queryParameters,
+          Options? options}) =>
+      _dio.post(path,
+          data: data, queryParameters: queryParameters, options: options);
 
   Future<Response> patch(String path, {dynamic data, Options? options}) =>
       _dio.patch(path, data: data, options: options);

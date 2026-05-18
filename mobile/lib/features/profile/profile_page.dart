@@ -50,9 +50,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
     try {
       final user = await ref.read(userEndpointsProvider).updateMe(
             fullName: _nameCtrl.text.trim(),
-            phone: _phoneCtrl.text.isNotEmpty
-                ? _phoneCtrl.text.trim()
-                : null,
+            phone: _phoneCtrl.text.isNotEmpty ? _phoneCtrl.text.trim() : null,
           );
       ref.read(authProvider.notifier).updateUser(user);
       setState(() => _editMode = false);
@@ -101,8 +99,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                Text(user.email,
-                    style: const TextStyle(color: Colors.grey)),
+                Text(user.email, style: const TextStyle(color: Colors.grey)),
                 const SizedBox(height: 4),
                 Chip(label: Text(user.role)),
               ],
@@ -177,7 +174,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                 DropdownMenuItem(value: Locale('kk'), child: Text('Қазақша')),
               ],
               onChanged: (v) {
-                if (v != null) ref.read(localeProvider.notifier).state = v;
+                if (v != null) ref.read(localeProvider.notifier).setLocale(v);
               },
             ),
           ),
@@ -205,11 +202,10 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
 
           // Logout
           ListTile(
-            leading: Icon(Icons.logout,
-                color: Theme.of(context).colorScheme.error),
+            leading:
+                Icon(Icons.logout, color: Theme.of(context).colorScheme.error),
             title: Text(l.authLogout,
-                style:
-                    TextStyle(color: Theme.of(context).colorScheme.error)),
+                style: TextStyle(color: Theme.of(context).colorScheme.error)),
             onTap: () async {
               await ref.read(authProvider.notifier).logout();
             },
@@ -276,7 +272,8 @@ class _ServerUrlTileState extends ConsumerState<_ServerUrlTile> {
               icon: const Icon(Icons.check),
               onPressed: () async {
                 try {
-                  await ConnectionResolver.instance.setLocalUrl(_ctrl.text.trim());
+                  await ConnectionResolver.instance
+                      .setLocalUrl(_ctrl.text.trim());
                   // B-113: update ApiClient base URL after resolver switches mode
                   ref.read(apiClientProvider).updateBaseUrl();
                   setState(() => _editing = false);
@@ -284,7 +281,8 @@ class _ServerUrlTileState extends ConsumerState<_ServerUrlTile> {
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text(AppLocalizations.of(context).serverUrlMustBeHttps),
+                        content: Text(
+                            AppLocalizations.of(context).serverUrlMustBeHttps),
                       ),
                     );
                   }
@@ -321,8 +319,7 @@ class _ChangePasswordSheet extends ConsumerStatefulWidget {
       _ChangePasswordSheetState();
 }
 
-class _ChangePasswordSheetState
-    extends ConsumerState<_ChangePasswordSheet> {
+class _ChangePasswordSheetState extends ConsumerState<_ChangePasswordSheet> {
   final _formKey = GlobalKey<FormState>();
   final _currentCtrl = TextEditingController();
   final _newCtrl = TextEditingController();
@@ -377,7 +374,8 @@ class _ChangePasswordSheetState
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(l.profileChangePassword,
-                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                style:
+                    const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             const SizedBox(height: 16),
             TextFormField(
               controller: _currentCtrl,

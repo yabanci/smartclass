@@ -124,8 +124,7 @@ class _AnalyticsBody extends ConsumerWidget {
         const SizedBox(height: 8),
         seriesAsync.when(
           loading: () => const LoadingIndicator(),
-          error: (e, _) =>
-              ErrorView(message: friendlyError(e)),
+          error: (e, _) => ErrorView(message: friendlyError(e)),
           data: (points) {
             if (points.isEmpty) {
               // B-205: use l10n key instead of hardcoded English
@@ -143,7 +142,8 @@ class _AnalyticsBody extends ConsumerWidget {
                   gridData: const FlGridData(show: true),
                   titlesData: const FlTitlesData(
                     leftTitles: AxisTitles(
-                      sideTitles: SideTitles(showTitles: true, reservedSize: 40),
+                      sideTitles:
+                          SideTitles(showTitles: true, reservedSize: 40),
                     ),
                     bottomTitles: AxisTitles(
                       sideTitles: SideTitles(showTitles: false),
@@ -161,8 +161,7 @@ class _AnalyticsBody extends ConsumerWidget {
                       spots: points
                           .asMap()
                           .entries
-                          .map((e) => FlSpot(
-                              e.key.toDouble(), e.value.avg))
+                          .map((e) => FlSpot(e.key.toDouble(), e.value.avg))
                           .toList(),
                       isCurved: true,
                       color: Theme.of(context).colorScheme.primary,
@@ -181,8 +180,7 @@ class _AnalyticsBody extends ConsumerWidget {
         const SizedBox(height: 8),
         usageAsync.when(
           loading: () => const LoadingIndicator(),
-          error: (e, _) =>
-              ErrorView(message: friendlyError(e)),
+          error: (e, _) => ErrorView(message: friendlyError(e)),
           data: (usages) {
             if (usages.isEmpty) {
               // B-205: use l10n key for usage data empty state
@@ -193,7 +191,7 @@ class _AnalyticsBody extends ConsumerWidget {
                     style: const TextStyle(color: Colors.grey)),
               ));
             }
-            final devices = devicesAsync.valueOrNull ?? [];
+            final devices = devicesAsync.value ?? [];
             return SizedBox(
               height: 200,
               child: BarChart(
@@ -209,9 +207,10 @@ class _AnalyticsBody extends ConsumerWidget {
                           if (idx >= 0 && idx < usages.length) {
                             final id = usages[idx].deviceId;
                             final name = devices
-                                .where((d) => d.id == id)
-                                .map((d) => d.name)
-                                .firstOrNull ?? id.substring(0, 6);
+                                    .where((d) => d.id == id)
+                                    .map((d) => d.name)
+                                    .firstOrNull ??
+                                id.substring(0, 6);
                             return Padding(
                               padding: const EdgeInsets.only(top: 4),
                               child: Text(name,
@@ -241,8 +240,7 @@ class _AnalyticsBody extends ConsumerWidget {
                           barRods: [
                             BarChartRodData(
                               toY: e.value.commandCount.toDouble(),
-                              color:
-                                  Theme.of(context).colorScheme.secondary,
+                              color: Theme.of(context).colorScheme.secondary,
                             ),
                           ],
                         ),
@@ -263,8 +261,8 @@ class _AnalyticsBody extends ConsumerWidget {
               title: Text('${l.analyticsEnergy} (${l.analyticsLastWeek})'),
               trailing: Text(
                 '${total.toStringAsFixed(2)} kWh',
-                style: const TextStyle(
-                    fontWeight: FontWeight.bold, fontSize: 16),
+                style:
+                    const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
               ),
             ),
           ),

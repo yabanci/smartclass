@@ -111,7 +111,8 @@ class _AddLessonSheetState extends ConsumerState<AddLessonSheet> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(l.scheduleAddLesson,
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                  style: const TextStyle(
+                      fontSize: 18, fontWeight: FontWeight.bold)),
               const SizedBox(height: 16),
               TextFormField(
                 controller: _subjectCtrl,
@@ -119,8 +120,9 @@ class _AddLessonSheetState extends ConsumerState<AddLessonSheet> {
                   labelText: l.scheduleSubject,
                   border: const OutlineInputBorder(),
                 ),
-                validator: (v) =>
-                    v == null || v.isEmpty ? '${l.scheduleSubject} is required' : null,
+                validator: (v) => v == null || v.isEmpty
+                    ? '${l.scheduleSubject} is required'
+                    : null,
               ),
               const SizedBox(height: 12),
               DropdownButtonFormField<int>(
@@ -130,8 +132,8 @@ class _AddLessonSheetState extends ConsumerState<AddLessonSheet> {
                   border: const OutlineInputBorder(),
                 ),
                 items: days
-                    .map((d) =>
-                        DropdownMenuItem(value: d.$1, child: Text(d.$2)))
+                    .map(
+                        (d) => DropdownMenuItem(value: d.$1, child: Text(d.$2)))
                     .toList(),
                 onChanged: (v) => setState(() => _day = v ?? 1),
               ),
@@ -141,7 +143,8 @@ class _AddLessonSheetState extends ConsumerState<AddLessonSheet> {
                   Expanded(
                     child: OutlinedButton.icon(
                       icon: const Icon(Icons.access_time),
-                      label: Text('${l.scheduleStartsAt}: ${_formatTime(_startTime)}'),
+                      label: Text(
+                          '${l.scheduleStartsAt}: ${_formatTime(_startTime)}'),
                       onPressed: () => _pickTime(true),
                     ),
                   ),
@@ -149,7 +152,8 @@ class _AddLessonSheetState extends ConsumerState<AddLessonSheet> {
                   Expanded(
                     child: OutlinedButton.icon(
                       icon: const Icon(Icons.access_time),
-                      label: Text('${l.scheduleEndsAt}: ${_formatTime(_endTime)}'),
+                      label:
+                          Text('${l.scheduleEndsAt}: ${_formatTime(_endTime)}'),
                       onPressed: () => _pickTime(false),
                     ),
                   ),

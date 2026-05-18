@@ -89,7 +89,8 @@ class HassSchemaField {
   List<(String, String)> get normalizedOptions {
     if (options == null) return [];
     if (options is Map) {
-      return (options as Map).entries
+      return (options as Map)
+          .entries
           .map((e) => (e.key.toString(), e.value.toString()))
           .toList();
     }

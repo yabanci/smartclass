@@ -47,7 +47,8 @@ void main() {
 
     testWidgets('online device shows green dot (accent color)', (tester) async {
       await tester.pumpWidget(
-        testApp(DeviceCard(device: _device(online: true), classroomId: 'cls-1')),
+        testApp(
+            DeviceCard(device: _device(online: true), classroomId: 'cls-1')),
       );
       await tester.pumpAndSettle();
       // Green dot is a Container with kAccent color — just verify no exception

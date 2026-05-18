@@ -7,7 +7,9 @@ class DeviceEndpoints {
 
   Future<List<Device>> listByClassroom(String classroomId) => _client.unwrap(
         _client.get('/classrooms/$classroomId/devices'),
-        (d) => (d as List).map((e) => Device.fromJson(e as Map<String, dynamic>)).toList(),
+        (d) => (d as List)
+            .map((e) => Device.fromJson(e as Map<String, dynamic>))
+            .toList(),
       );
 
   Future<Device> create({
