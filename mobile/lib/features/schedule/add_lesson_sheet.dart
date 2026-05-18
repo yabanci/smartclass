@@ -120,9 +120,8 @@ class _AddLessonSheetState extends ConsumerState<AddLessonSheet> {
                   labelText: l.scheduleSubject,
                   border: const OutlineInputBorder(),
                 ),
-                validator: (v) => v == null || v.isEmpty
-                    ? '${l.scheduleSubject} is required'
-                    : null,
+                validator: (v) =>
+                    v == null || v.isEmpty ? l.scheduleSubjectRequired : null,
               ),
               const SizedBox(height: 12),
               DropdownButtonFormField<int>(

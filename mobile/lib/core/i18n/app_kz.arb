@@ -178,5 +178,12 @@
   "classroomDeleteBody": "Бұл сынып пен оның барлық деректерін жояды. Бұл әрекетті болдырмау мүмкін емес.",
   "serverUrlMustBeHttps": "Шығарылым нұсқасында HTTPS қажет",
   "authLoginFailed": "Кіру сәтсіз аяқталды",
-  "authEmailInvalid": "Жарамды email енгізіңіз"
+  "authEmailInvalid": "Жарамды email енгізіңіз",
+  "scheduleSubjectRequired": "Пәнді көрсетіңіз",
+  "iotWizardFieldRequired": "«{field}» өрісі міндетті",
+  "@iotWizardFieldRequired": {
+    "placeholders": {
+      "field": { "type": "String" }
+    }
+  }
 }

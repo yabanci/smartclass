@@ -512,4 +512,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authEmailInvalid => 'Enter a valid email';
+
+  @override
+  String get scheduleSubjectRequired => 'Subject is required';
+
+  @override
+  String iotWizardFieldRequired(String field) {
+    return '$field is required';
+  }
 }
