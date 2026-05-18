@@ -506,4 +506,10 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get serverUrlMustBeHttps => 'Шығарылым нұсқасында HTTPS қажет';
+
+  @override
+  String get authLoginFailed => 'Кіру сәтсіз аяқталды';
+
+  @override
+  String get authEmailInvalid => 'Жарамды email енгізіңіз';
 }

@@ -1029,6 +1029,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'HTTPS is required in release builds'**
   String get serverUrlMustBeHttps;
+
+  /// No description provided for @authLoginFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Login failed'**
+  String get authLoginFailed;
+
+  /// No description provided for @authEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email'**
+  String get authEmailInvalid;
 }
 
 class _AppLocalizationsDelegate

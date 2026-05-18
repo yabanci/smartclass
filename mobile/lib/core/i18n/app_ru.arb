@@ -176,5 +176,7 @@
   "classroomNameLabel": "Название",
   "classroomDeleteTitle": "Удалить класс?",
   "classroomDeleteBody": "Это удалит класс и все его данные. Действие нельзя отменить.",
-  "serverUrlMustBeHttps": "В релизной сборке требуется HTTPS"
+  "serverUrlMustBeHttps": "В релизной сборке требуется HTTPS",
+  "authLoginFailed": "Не удалось войти",
+  "authEmailInvalid": "Введите корректный email"
 }

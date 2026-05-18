@@ -95,7 +95,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                       validator: (v) {
                         if (v == null || v.isEmpty) return l.authEmailRequired;
                         if (!RegExp(r'^[\w.+-]+@[\w-]+\.\w+$').hasMatch(v)) {
-                          return 'Enter a valid email';
+                          return l.authEmailInvalid;
                         }
                         return null;
                       },
