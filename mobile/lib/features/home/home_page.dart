@@ -105,7 +105,7 @@ class HomePage extends ConsumerWidget {
                 Expanded(
                   child: classroomsAsync.when(
                     loading: () => const LinearProgressIndicator(),
-                    error: (e, _) => Text('Error: $e',
+                    error: (e, _) => Text(l.homeError(e.toString()),
                         style: const TextStyle(color: kDanger, fontSize: 12)),
                     data: (_) => const ClassroomPicker(),
                   ),

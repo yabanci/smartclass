@@ -180,10 +180,45 @@
   "authLoginFailed": "Кіру сәтсіз аяқталды",
   "authEmailInvalid": "Жарамды email енгізіңіз",
   "scheduleSubjectRequired": "Пәнді көрсетіңіз",
+  "scheduleEndAfterStart": "Аяқталу уақыты басталудан кейін болуы керек",
   "iotWizardFieldRequired": "«{field}» өрісі міндетті",
   "@iotWizardFieldRequired": {
     "placeholders": {
       "field": { "type": "String" }
+    }
+  },
+  "iotWizardPickManufacturer": "Өндірушіні таңдаңыз",
+  "iotWizardCloudSetup": "Бұлттық баптау",
+  "iotWizardLocalNetwork": "Жергілікті желі",
+  "iotWizardShowAllIntegrations": "Барлық интеграцияларды көрсету",
+  "iotWizardOpenSignIn": "Кіру бетін ашу",
+  "iotWizardCannotOpenSignIn": "Кіру бетін ашу мүмкін болмады",
+  "iotWizardOpenHomeAssistant": "Home Assistant ашу",
+  "iotWizardCannotOpenHomeAssistant": "Home Assistant ашу мүмкін болмады",
+  "iotWizardClose": "Жабу",
+  "iotWizardContinueToDevices": "Құрылғыларға өту",
+  "iotWizardNext": "Әрі қарай",
+  "iotWizardOauthInstructions": "Өндірушінің кіру бетін ашып, рұқсат беріңіз, содан кейін «Авторизацияланды» түймесін басыңыз.",
+  "iotWizardImAuthorized": "Авторизацияланды",
+  "iotWizardHassFallbackHint": "Home Assistant сұранысты өңдеуде. Қолмен авторизациялау қажет болса, Home Assistant қолданбасын http://localhost:8123 мекенжайында ашып, баптауды сонда аяқтаңыз.",
+  "iotWizardSetupFailedReason": "Баптау сәтсіз аяқталды: {reason}",
+  "@iotWizardSetupFailedReason": {
+    "placeholders": {
+      "reason": { "type": "String" }
+    }
+  },
+  "iotWizardUnknownReason": "Себебі белгісіз",
+  "iotWizardIntegrationAdded": "Интеграция сәтті қосылды!",
+  "iotWizardTryAnyway": "Бәрібір {brand} көру",
+  "@iotWizardTryAnyway": {
+    "placeholders": {
+      "brand": { "type": "String" }
+    }
+  },
+  "homeError": "Қате: {detail}",
+  "@homeError": {
+    "placeholders": {
+      "detail": { "type": "String" }
     }
   }
 }

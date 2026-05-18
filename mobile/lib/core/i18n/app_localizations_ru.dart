@@ -520,7 +520,77 @@ class AppLocalizationsRu extends AppLocalizations {
   String get scheduleSubjectRequired => 'Укажите предмет';
 
   @override
+  String get scheduleEndAfterStart =>
+      'Время окончания должно быть позже начала';
+
+  @override
   String iotWizardFieldRequired(String field) {
     return 'Поле «$field» обязательно';
+  }
+
+  @override
+  String get iotWizardPickManufacturer => 'Выберите производителя';
+
+  @override
+  String get iotWizardCloudSetup => 'Облачная настройка';
+
+  @override
+  String get iotWizardLocalNetwork => 'Локальная сеть';
+
+  @override
+  String get iotWizardShowAllIntegrations => 'Показать все интеграции';
+
+  @override
+  String get iotWizardOpenSignIn => 'Открыть страницу входа';
+
+  @override
+  String get iotWizardCannotOpenSignIn => 'Не удалось открыть страницу входа';
+
+  @override
+  String get iotWizardOpenHomeAssistant => 'Открыть Home Assistant';
+
+  @override
+  String get iotWizardCannotOpenHomeAssistant =>
+      'Не удалось открыть Home Assistant';
+
+  @override
+  String get iotWizardClose => 'Закрыть';
+
+  @override
+  String get iotWizardContinueToDevices => 'Перейти к устройствам';
+
+  @override
+  String get iotWizardNext => 'Далее';
+
+  @override
+  String get iotWizardOauthInstructions =>
+      'Откройте страницу входа производителя, разрешите доступ и нажмите «Я авторизовался».';
+
+  @override
+  String get iotWizardImAuthorized => 'Я авторизовался';
+
+  @override
+  String get iotWizardHassFallbackHint =>
+      'Home Assistant обрабатывает запрос. Если нужно авторизоваться вручную, откройте Home Assistant по адресу http://localhost:8123 и завершите настройку там.';
+
+  @override
+  String iotWizardSetupFailedReason(String reason) {
+    return 'Настройка не удалась: $reason';
+  }
+
+  @override
+  String get iotWizardUnknownReason => 'Причина неизвестна';
+
+  @override
+  String get iotWizardIntegrationAdded => 'Интеграция успешно добавлена!';
+
+  @override
+  String iotWizardTryAnyway(String brand) {
+    return 'Всё равно попробовать $brand';
+  }
+
+  @override
+  String homeError(String detail) {
+    return 'Ошибка: $detail';
   }
 }

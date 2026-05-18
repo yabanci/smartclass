@@ -517,7 +517,77 @@ class AppLocalizationsKk extends AppLocalizations {
   String get scheduleSubjectRequired => 'Пәнді көрсетіңіз';
 
   @override
+  String get scheduleEndAfterStart =>
+      'Аяқталу уақыты басталудан кейін болуы керек';
+
+  @override
   String iotWizardFieldRequired(String field) {
     return '«$field» өрісі міндетті';
+  }
+
+  @override
+  String get iotWizardPickManufacturer => 'Өндірушіні таңдаңыз';
+
+  @override
+  String get iotWizardCloudSetup => 'Бұлттық баптау';
+
+  @override
+  String get iotWizardLocalNetwork => 'Жергілікті желі';
+
+  @override
+  String get iotWizardShowAllIntegrations => 'Барлық интеграцияларды көрсету';
+
+  @override
+  String get iotWizardOpenSignIn => 'Кіру бетін ашу';
+
+  @override
+  String get iotWizardCannotOpenSignIn => 'Кіру бетін ашу мүмкін болмады';
+
+  @override
+  String get iotWizardOpenHomeAssistant => 'Home Assistant ашу';
+
+  @override
+  String get iotWizardCannotOpenHomeAssistant =>
+      'Home Assistant ашу мүмкін болмады';
+
+  @override
+  String get iotWizardClose => 'Жабу';
+
+  @override
+  String get iotWizardContinueToDevices => 'Құрылғыларға өту';
+
+  @override
+  String get iotWizardNext => 'Әрі қарай';
+
+  @override
+  String get iotWizardOauthInstructions =>
+      'Өндірушінің кіру бетін ашып, рұқсат беріңіз, содан кейін «Авторизацияланды» түймесін басыңыз.';
+
+  @override
+  String get iotWizardImAuthorized => 'Авторизацияланды';
+
+  @override
+  String get iotWizardHassFallbackHint =>
+      'Home Assistant сұранысты өңдеуде. Қолмен авторизациялау қажет болса, Home Assistant қолданбасын http://localhost:8123 мекенжайында ашып, баптауды сонда аяқтаңыз.';
+
+  @override
+  String iotWizardSetupFailedReason(String reason) {
+    return 'Баптау сәтсіз аяқталды: $reason';
+  }
+
+  @override
+  String get iotWizardUnknownReason => 'Себебі белгісіз';
+
+  @override
+  String get iotWizardIntegrationAdded => 'Интеграция сәтті қосылды!';
+
+  @override
+  String iotWizardTryAnyway(String brand) {
+    return 'Бәрібір $brand көру';
+  }
+
+  @override
+  String homeError(String detail) {
+    return 'Қате: $detail';
   }
 }

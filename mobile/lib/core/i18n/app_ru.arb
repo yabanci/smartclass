@@ -180,10 +180,45 @@
   "authLoginFailed": "Не удалось войти",
   "authEmailInvalid": "Введите корректный email",
   "scheduleSubjectRequired": "Укажите предмет",
+  "scheduleEndAfterStart": "Время окончания должно быть позже начала",
   "iotWizardFieldRequired": "Поле «{field}» обязательно",
   "@iotWizardFieldRequired": {
     "placeholders": {
       "field": { "type": "String" }
+    }
+  },
+  "iotWizardPickManufacturer": "Выберите производителя",
+  "iotWizardCloudSetup": "Облачная настройка",
+  "iotWizardLocalNetwork": "Локальная сеть",
+  "iotWizardShowAllIntegrations": "Показать все интеграции",
+  "iotWizardOpenSignIn": "Открыть страницу входа",
+  "iotWizardCannotOpenSignIn": "Не удалось открыть страницу входа",
+  "iotWizardOpenHomeAssistant": "Открыть Home Assistant",
+  "iotWizardCannotOpenHomeAssistant": "Не удалось открыть Home Assistant",
+  "iotWizardClose": "Закрыть",
+  "iotWizardContinueToDevices": "Перейти к устройствам",
+  "iotWizardNext": "Далее",
+  "iotWizardOauthInstructions": "Откройте страницу входа производителя, разрешите доступ и нажмите «Я авторизовался».",
+  "iotWizardImAuthorized": "Я авторизовался",
+  "iotWizardHassFallbackHint": "Home Assistant обрабатывает запрос. Если нужно авторизоваться вручную, откройте Home Assistant по адресу http://localhost:8123 и завершите настройку там.",
+  "iotWizardSetupFailedReason": "Настройка не удалась: {reason}",
+  "@iotWizardSetupFailedReason": {
+    "placeholders": {
+      "reason": { "type": "String" }
+    }
+  },
+  "iotWizardUnknownReason": "Причина неизвестна",
+  "iotWizardIntegrationAdded": "Интеграция успешно добавлена!",
+  "iotWizardTryAnyway": "Всё равно попробовать {brand}",
+  "@iotWizardTryAnyway": {
+    "placeholders": {
+      "brand": { "type": "String" }
+    }
+  },
+  "homeError": "Ошибка: {detail}",
+  "@homeError": {
+    "placeholders": {
+      "detail": { "type": "String" }
     }
   }
 }

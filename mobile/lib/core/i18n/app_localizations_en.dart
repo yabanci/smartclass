@@ -517,7 +517,76 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scheduleSubjectRequired => 'Subject is required';
 
   @override
+  String get scheduleEndAfterStart => 'End time must be after start time';
+
+  @override
   String iotWizardFieldRequired(String field) {
     return '$field is required';
+  }
+
+  @override
+  String get iotWizardPickManufacturer => 'Pick a manufacturer';
+
+  @override
+  String get iotWizardCloudSetup => 'Cloud setup';
+
+  @override
+  String get iotWizardLocalNetwork => 'Local network';
+
+  @override
+  String get iotWizardShowAllIntegrations => 'Show all integrations';
+
+  @override
+  String get iotWizardOpenSignIn => 'Open sign-in page';
+
+  @override
+  String get iotWizardCannotOpenSignIn => 'Could not open sign-in page';
+
+  @override
+  String get iotWizardOpenHomeAssistant => 'Open Home Assistant';
+
+  @override
+  String get iotWizardCannotOpenHomeAssistant =>
+      'Could not open Home Assistant';
+
+  @override
+  String get iotWizardClose => 'Close';
+
+  @override
+  String get iotWizardContinueToDevices => 'Continue to devices';
+
+  @override
+  String get iotWizardNext => 'Next';
+
+  @override
+  String get iotWizardOauthInstructions =>
+      'Open the manufacturer\'s sign-in page, authorize access, then tap \"I\'m authorized\".';
+
+  @override
+  String get iotWizardImAuthorized => 'I\'m authorized';
+
+  @override
+  String get iotWizardHassFallbackHint =>
+      'Home Assistant is processing the request. If you need to authorise manually, open Home Assistant at http://localhost:8123 and complete the setup there.';
+
+  @override
+  String iotWizardSetupFailedReason(String reason) {
+    return 'Setup failed: $reason';
+  }
+
+  @override
+  String get iotWizardUnknownReason => 'Unknown reason';
+
+  @override
+  String get iotWizardIntegrationAdded => 'Integration added successfully!';
+
+  @override
+  String iotWizardTryAnyway(String brand) {
+    return 'Try $brand anyway';
+  }
+
+  @override
+  String homeError(String detail) {
+    return 'Error: $detail';
   }
 }
