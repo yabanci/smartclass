@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app.dart';
-import '../../core/connection/resolver.dart';
 import '../../core/i18n/app_localizations.dart';
 import '../../shared/providers/auth_provider.dart';
 import '../../shared/widgets/app_button.dart';
@@ -179,9 +178,6 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
             ),
           ),
 
-          // Server URL
-          _ServerUrlTile(),
-
           // Change password
           ListTile(
             leading: const Icon(Icons.lock_outlined),
@@ -220,93 +216,6 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
       context: context,
       isScrollControlled: true,
       builder: (_) => const _ChangePasswordSheet(),
-    );
-  }
-}
-
-class _ServerUrlTile extends ConsumerStatefulWidget {
-  @override
-  ConsumerState<_ServerUrlTile> createState() => _ServerUrlTileState();
-}
-
-class _ServerUrlTileState extends ConsumerState<_ServerUrlTile> {
-  final _ctrl = TextEditingController();
-  bool _editing = false;
-
-  @override
-  void initState() {
-    super.initState();
-    ConnectionResolver.instance.getLocalUrl().then((url) {
-      if (mounted) _ctrl.text = url ?? '';
-    });
-  }
-
-  @override
-  void dispose() {
-    _ctrl.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    if (_editing) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        child: Row(
-          children: [
-            Expanded(
-              child: TextFormField(
-                controller: _ctrl,
-                decoration: InputDecoration(
-                  labelText: l.profileLocalUrl,
-                  hintText: l.profileLocalUrlHint,
-                  border: const OutlineInputBorder(),
-                  isDense: true,
-                ),
-                keyboardType: TextInputType.url,
-              ),
-            ),
-            const SizedBox(width: 8),
-            IconButton(
-              icon: const Icon(Icons.check),
-              onPressed: () async {
-                try {
-                  await ConnectionResolver.instance
-                      .setLocalUrl(_ctrl.text.trim());
-                  // B-113: update ApiClient base URL after resolver switches mode
-                  ref.read(apiClientProvider).updateBaseUrl();
-                  setState(() => _editing = false);
-                } on ArgumentError {
-                  if (context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(
-                            AppLocalizations.of(context).serverUrlMustBeHttps),
-                      ),
-                    );
-                  }
-                }
-              },
-            ),
-            IconButton(
-              icon: const Icon(Icons.close),
-              onPressed: () => setState(() => _editing = false),
-            ),
-          ],
-        ),
-      );
-    }
-
-    return ListTile(
-      leading: const Icon(Icons.dns_outlined),
-      title: Text(l.profileLocalUrl),
-      subtitle: Text(
-        _ctrl.text.isNotEmpty ? _ctrl.text : l.commonNotSet,
-        style: const TextStyle(fontSize: 12),
-      ),
-      trailing: const Icon(Icons.edit_outlined, size: 18),
-      onTap: () => setState(() => _editing = true),
     );
   }
 }

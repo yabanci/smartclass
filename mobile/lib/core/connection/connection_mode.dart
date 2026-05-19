@@ -1,5 +1,5 @@
-// C-016: added `unreachable` for when both local and remote are unavailable.
-enum ConnectionMode { local, remote, unreachable }
+// C-016: unreachable signals network up but server is not responding.
+enum ConnectionMode { remote, unreachable }
 
 class ConnectionState {
   final ConnectionMode mode;
@@ -7,6 +7,5 @@ class ConnectionState {
 
   const ConnectionState({required this.mode, required this.baseUrl});
 
-  bool get isLocal => mode == ConnectionMode.local;
   bool get isUnreachable => mode == ConnectionMode.unreachable;
 }
