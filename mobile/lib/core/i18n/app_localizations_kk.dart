@@ -410,12 +410,6 @@ class AppLocalizationsKk extends AppLocalizations {
   String get profileNewPassword => 'Жаңа құпия сөз';
 
   @override
-  String get profileLocalUrl => 'Жергілікті сервер URL';
-
-  @override
-  String get profileLocalUrlHint => 'мысалы http://192.168.1.100:8080';
-
-  @override
   String get offlineNoInternet => 'Интернетке қосылым жоқ';
 
   @override
@@ -503,9 +497,6 @@ class AppLocalizationsKk extends AppLocalizations {
   @override
   String get classroomDeleteBody =>
       'Бұл сынып пен оның барлық деректерін жояды. Бұл әрекетті болдырмау мүмкін емес.';
-
-  @override
-  String get serverUrlMustBeHttps => 'Шығарылым нұсқасында HTTPS қажет';
 
   @override
   String get authLoginFailed => 'Кіру сәтсіз аяқталды';

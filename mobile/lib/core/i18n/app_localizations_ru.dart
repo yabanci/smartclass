@@ -412,12 +412,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profileNewPassword => 'Новый пароль';
 
   @override
-  String get profileLocalUrl => 'Локальный URL сервера';
-
-  @override
-  String get profileLocalUrlHint => 'например http://192.168.1.100:8080';
-
-  @override
   String get offlineNoInternet => 'Нет подключения к интернету';
 
   @override
@@ -506,9 +500,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get classroomDeleteBody =>
       'Это удалит класс и все его данные. Действие нельзя отменить.';
-
-  @override
-  String get serverUrlMustBeHttps => 'В релизной сборке требуется HTTPS';
 
   @override
   String get authLoginFailed => 'Не удалось войти';

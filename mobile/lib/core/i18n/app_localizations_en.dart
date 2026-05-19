@@ -410,12 +410,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileNewPassword => 'New password';
 
   @override
-  String get profileLocalUrl => 'Local server URL';
-
-  @override
-  String get profileLocalUrlHint => 'e.g. http://192.168.1.100:8080';
-
-  @override
   String get offlineNoInternet => 'No internet connection';
 
   @override
@@ -503,9 +497,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get classroomDeleteBody =>
       'This will remove the classroom and all its data. This cannot be undone.';
-
-  @override
-  String get serverUrlMustBeHttps => 'HTTPS is required in release builds';
 
   @override
   String get authLoginFailed => 'Login failed';
