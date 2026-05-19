@@ -22,7 +22,7 @@ class ClassroomPicker extends ConsumerWidget {
       ),
       error: (e, _) => TextButton.icon(
         icon: const Icon(Icons.refresh, size: 16),
-        label: const Text('Retry'),
+        label: Text(l.commonRetry),
         onPressed: () => ref.read(classroomListProvider.notifier).load(),
       ),
       data: (classrooms) {
