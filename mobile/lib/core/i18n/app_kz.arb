@@ -181,6 +181,12 @@
   "authEmailInvalid": "Жарамды email енгізіңіз",
   "scheduleSubjectRequired": "Пәнді көрсетіңіз",
   "scheduleEndAfterStart": "Аяқталу уақыты басталудан кейін болуы керек",
+  "commonOptionalSuffix": "{label} (міндетті емес)",
+  "@commonOptionalSuffix": {
+    "placeholders": {
+      "label": { "type": "String" }
+    }
+  },
   "iotWizardFieldRequired": "«{field}» өрісі міндетті",
   "@iotWizardFieldRequired": {
     "placeholders": {

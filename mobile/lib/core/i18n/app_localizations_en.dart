@@ -520,6 +520,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scheduleEndAfterStart => 'End time must be after start time';
 
   @override
+  String commonOptionalSuffix(String label) {
+    return '$label (optional)';
+  }
+
+  @override
   String iotWizardFieldRequired(String field) {
     return '$field is required';
   }
