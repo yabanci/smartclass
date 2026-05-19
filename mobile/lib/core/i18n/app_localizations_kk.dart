@@ -511,6 +511,9 @@ class AppLocalizationsKk extends AppLocalizations {
   String get authLoginFailed => 'Кіру сәтсіз аяқталды';
 
   @override
+  String get authRegisterFailed => 'Тіркелу сәтсіз аяқталды';
+
+  @override
   String get authEmailInvalid => 'Жарамды email енгізіңіз';
 
   @override

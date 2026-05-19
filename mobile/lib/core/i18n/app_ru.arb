@@ -178,6 +178,7 @@
   "classroomDeleteBody": "Это удалит класс и все его данные. Действие нельзя отменить.",
   "serverUrlMustBeHttps": "В релизной сборке требуется HTTPS",
   "authLoginFailed": "Не удалось войти",
+  "authRegisterFailed": "Не удалось зарегистрироваться",
   "authEmailInvalid": "Введите корректный email",
   "scheduleSubjectRequired": "Укажите предмет",
   "scheduleEndAfterStart": "Время окончания должно быть позже начала",

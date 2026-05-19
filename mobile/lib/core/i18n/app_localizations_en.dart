@@ -511,6 +511,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authLoginFailed => 'Login failed';
 
   @override
+  String get authRegisterFailed => 'Registration failed';
+
+  @override
   String get authEmailInvalid => 'Enter a valid email';
 
   @override

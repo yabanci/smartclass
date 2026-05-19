@@ -40,7 +40,8 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
           role: _role,
         );
     if (!success && mounted) {
-      final error = ref.read(authProvider).error ?? 'Registration failed';
+      final l10n = AppLocalizations.of(context);
+      final error = ref.read(authProvider).error ?? l10n.authRegisterFailed;
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(error)));
     }
