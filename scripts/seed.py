@@ -26,7 +26,7 @@ import time
 import urllib.error
 import urllib.request
 
-FRONTEND = "http://localhost:3000"
+FRONTEND = "http://localhost:8080"
 
 ADMIN = {"email": "admin@smartclass.kz", "password": "admin1234",
          "fullName": "Admin User", "role": "admin"}
@@ -56,8 +56,7 @@ def req(method, path, *, token=None, body=None, expect=(200, 201, 204, 409)):
 def wait_for_stack():
     for _ in range(60):
         try:
-            urllib.request.urlopen(FRONTEND + "/", timeout=2)
-            urllib.request.urlopen(FRONTEND + "/api/v1/../../healthz", timeout=2)
+            urllib.request.urlopen(FRONTEND + "/healthz", timeout=2)
             return
         except Exception:
             time.sleep(1)
@@ -176,7 +175,7 @@ def main():
         print("  = schedule already populated")
 
     print()
-    print("Done. Login at http://localhost:3000 with:")
+    print("Done. Login at http://localhost:8080 with:")
     print("  Admin:   admin@smartclass.kz    / admin1234")
     print("  Teacher: teacher@smartclass.kz  / teacher1234")
 

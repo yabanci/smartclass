@@ -24,7 +24,7 @@ class AppConfig {
 
   static const prod = AppConfig(
     flavor: AppFlavor.prod,
-    apiBaseUrl: 'https://api.smartclass.kz/api/v1',
+    apiBaseUrl: 'https://smartclass-yabanci.fly.dev/api/v1',
     appName: 'Smart Classroom',
     debugBanner: false,
   );
