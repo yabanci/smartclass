@@ -1036,6 +1036,12 @@ abstract class AppLocalizations {
   /// **'Login failed'**
   String get authLoginFailed;
 
+  /// No description provided for @authRegisterFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration failed'**
+  String get authRegisterFailed;
+
   /// No description provided for @authEmailInvalid.
   ///
   /// In en, this message translates to:

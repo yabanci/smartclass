@@ -178,6 +178,7 @@
   "classroomDeleteBody": "Бұл сынып пен оның барлық деректерін жояды. Бұл әрекетті болдырмау мүмкін емес.",
   "serverUrlMustBeHttps": "Шығарылым нұсқасында HTTPS қажет",
   "authLoginFailed": "Кіру сәтсіз аяқталды",
+  "authRegisterFailed": "Тіркелу сәтсіз аяқталды",
   "authEmailInvalid": "Жарамды email енгізіңіз",
   "scheduleSubjectRequired": "Пәнді көрсетіңіз",
   "scheduleEndAfterStart": "Аяқталу уақыты басталудан кейін болуы керек",

@@ -514,6 +514,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get authLoginFailed => 'Не удалось войти';
 
   @override
+  String get authRegisterFailed => 'Не удалось зарегистрироваться';
+
+  @override
   String get authEmailInvalid => 'Введите корректный email';
 
   @override
