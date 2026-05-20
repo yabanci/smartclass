@@ -99,8 +99,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       keyboardType: TextInputType.emailAddress,
                       autocorrect: false,
                       validator: (v) {
-                        if (v == null || v.isEmpty) return l.authEmailRequired;
-                        if (!RegExp(r'^[\w.+-]+@[\w-]+\.\w+$').hasMatch(v)) {
+                        final t = v?.trim() ?? '';
+                        if (t.isEmpty) return l.authEmailRequired;
+                        if (!RegExp(r'^[\w.+-]+@[\w-]+(\.[\w-]+)*\.\w+$')
+                            .hasMatch(t)) {
                           return l.authEmailInvalid;
                         }
                         return null;
