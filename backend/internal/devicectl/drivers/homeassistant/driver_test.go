@@ -122,6 +122,48 @@ func TestExecute_Cover_SetValue_StaysOpen(t *testing.T) {
 	assert.Equal(t, devicectl.StatusOpen, res.Status)
 }
 
+// SET_VALUE 0 against a light / fan / cover means the user effectively
+// turned the device off (brightness=0 / fan=0 / cover position=0).
+// Returning StatusOn would visually keep the toggle green for a few ticks
+// until the poller corrects it. Climate is exempt — 0°C isn't power-off.
+func TestExecute_SetValue_Zero_MapsToOffOrClosed(t *testing.T) {
+	cases := []struct {
+		entityId string
+		want     devicectl.Status
+	}{
+		{"light.lamp", devicectl.StatusOff},
+		{"fan.dreame", devicectl.StatusOff},
+		{"cover.blinds", devicectl.StatusClosed},
+	}
+	for _, c := range cases {
+		t.Run(c.entityId, func(t *testing.T) {
+			srv, _ := fakeHA(t)
+			d := homeassistant.New(srv.Client(), nil)
+			res, err := d.Execute(context.Background(), devicectl.Target{Config: map[string]any{
+				"baseUrl":  srv.URL,
+				"token":    "xyz",
+				"entityId": c.entityId,
+			}}, devicectl.Command{Type: devicectl.CmdSetValue, Value: 0})
+			require.NoError(t, err)
+			assert.Equal(t, c.want, res.Status)
+		})
+	}
+}
+
+// Climate SET_VALUE 0 is still StatusOn — 0°C is just a very cold setting,
+// not a power-off signal.
+func TestExecute_Climate_SetValue_Zero_StaysOn(t *testing.T) {
+	srv, _ := fakeHA(t)
+	d := homeassistant.New(srv.Client(), nil)
+	res, err := d.Execute(context.Background(), devicectl.Target{Config: map[string]any{
+		"baseUrl":  srv.URL,
+		"token":    "xyz",
+		"entityId": "climate.ac",
+	}}, devicectl.Command{Type: devicectl.CmdSetValue, Value: 0})
+	require.NoError(t, err)
+	assert.Equal(t, devicectl.StatusOn, res.Status)
+}
+
 func TestExecute_Climate_On_SetsHvacModeCool(t *testing.T) {
 	srv, rec := fakeHA(t)
 	d := homeassistant.New(srv.Client(), nil)
@@ -206,4 +248,50 @@ func TestProbe(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, devicectl.StatusOn, res.Status)
 	assert.True(t, res.Online)
+}
+
+// fakeHAWithState is a thinner stub than fakeHA that lets each test
+// pick what the /api/states/* endpoint returns as the `state` string.
+func fakeHAWithState(t *testing.T, state string) *httptest.Server {
+	t.Helper()
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"state":      state,
+			"attributes": map[string]any{},
+		})
+	}))
+	t.Cleanup(srv.Close)
+	return srv
+}
+
+// Regression: xiaomi_home's climate entity (and any other HA climate
+// integration) surfaces "cool"/"heat"/"dry"/"fan_only"/"auto" as the
+// state string when the AC is on. The HA state poller calls Probe on
+// every device every minute and persists status into DB; if Probe
+// returned StatusUnknown for those values the mobile would visually
+// flip the AC toggle OFF a minute after the user turned it on.
+func TestProbe_ClimateActiveStatesMapToStatusOn(t *testing.T) {
+	for _, s := range []string{"cool", "heat", "dry", "fan_only", "auto", "heat_cool"} {
+		t.Run(s, func(t *testing.T) {
+			srv := fakeHAWithState(t, s)
+			d := homeassistant.New(srv.Client(), nil)
+			res, err := d.Probe(context.Background(), devicectl.Target{Config: map[string]any{
+				"baseUrl": srv.URL, "token": "t", "entityId": "climate.ac",
+			}})
+			require.NoError(t, err)
+			assert.Equal(t, devicectl.StatusOn, res.Status,
+				"state %q must map to StatusOn so the mobile toggle stays green", s)
+			assert.True(t, res.Online)
+		})
+	}
+}
+
+func TestProbe_OffStateMapsToStatusOff(t *testing.T) {
+	srv := fakeHAWithState(t, "off")
+	d := homeassistant.New(srv.Client(), nil)
+	res, err := d.Probe(context.Background(), devicectl.Target{Config: map[string]any{
+		"baseUrl": srv.URL, "token": "t", "entityId": "climate.ac",
+	}})
+	require.NoError(t, err)
+	assert.Equal(t, devicectl.StatusOff, res.Status)
 }
