@@ -122,6 +122,43 @@ func TestExecute_Cover_SetValue_StaysOpen(t *testing.T) {
 	assert.Equal(t, devicectl.StatusOpen, res.Status)
 }
 
+func TestExecute_Climate_On_SetsHvacModeCool(t *testing.T) {
+	srv, rec := fakeHA(t)
+	d := homeassistant.New(srv.Client(), nil)
+	// Regression: Mi Home AC entities reject set_temperature while
+	// hvac_mode is "off". Plain `climate.turn_on` doesn't lift the mode
+	// out of off on the xiaomi_home integration, so we send
+	// climate.set_hvac_mode with mode=cool to flip the AC into a state
+	// that accepts subsequent target-temperature commands.
+	_, err := d.Execute(context.Background(), devicectl.Target{Config: map[string]any{
+		"baseUrl":  srv.URL,
+		"token":    "xyz",
+		"entityId": "climate.xiaomi_ac",
+	}}, devicectl.Command{Type: devicectl.CmdOn})
+	require.NoError(t, err)
+	assert.Equal(t, "/api/services/climate/set_hvac_mode", rec.path)
+	assert.Equal(t, "cool", rec.body["hvac_mode"])
+	assert.Equal(t, "climate.xiaomi_ac", rec.body["entity_id"])
+}
+
+func TestExecute_Climate_SetValue_IncludesHvacMode(t *testing.T) {
+	srv, rec := fakeHA(t)
+	d := homeassistant.New(srv.Client(), nil)
+	// Regression: bare set_temperature on Mi Home AC fails when the AC
+	// is in "off" mode ("Device cannot perform this operation in the
+	// current state"). Always pass hvac_mode along with the temperature
+	// so the call also flips the AC into cool mode.
+	_, err := d.Execute(context.Background(), devicectl.Target{Config: map[string]any{
+		"baseUrl":  srv.URL,
+		"token":    "xyz",
+		"entityId": "climate.xiaomi_ac",
+	}}, devicectl.Command{Type: devicectl.CmdSetValue, Value: 23})
+	require.NoError(t, err)
+	assert.Equal(t, "/api/services/climate/set_temperature", rec.path)
+	assert.EqualValues(t, 23, rec.body["temperature"])
+	assert.Equal(t, "cool", rec.body["hvac_mode"])
+}
+
 func TestExecute_InvalidConfig(t *testing.T) {
 	d := homeassistant.New(nil, nil)
 	_, err := d.Execute(context.Background(), devicectl.Target{Config: map[string]any{

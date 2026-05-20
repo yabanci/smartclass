@@ -105,6 +105,16 @@ func mapCommand(cmd devicectl.Command, entityDomain string) (serviceCall, error)
 	switch cmd.Type {
 	case devicectl.CmdOn:
 		sc.service = "turn_on"
+		if entityDomain == "climate" {
+			// Mi Home AC entities reject set_temperature while hvac_mode
+			// is "off"; their integration's plain power-on toggle does
+			// NOT change the mode. Switch to set_hvac_mode=cool on
+			// power-on so subsequent SET_VALUE temperature commands
+			// don't blow up with a "device cannot perform this operation
+			// in the current state" error.
+			sc.service = "set_hvac_mode"
+			sc.extra = map[string]any{"hvac_mode": "cool"}
+		}
 	case devicectl.CmdOff:
 		sc.service = "turn_off"
 	case devicectl.CmdOpen:
@@ -134,8 +144,16 @@ func mapCommand(cmd devicectl.Command, entityDomain string) (serviceCall, error)
 			sc.service = "set_cover_position"
 			sc.extra = map[string]any{"position": cmd.Value}
 		case "climate":
+			// Pass hvac_mode together with temperature. If the AC is in
+			// "off" mode (Mi Home leaves it there even after our turn_on
+			// service call on some integrations) set_temperature would
+			// otherwise be rejected with "device cannot perform this
+			// operation in the current state".
 			sc.service = "set_temperature"
-			sc.extra = map[string]any{"temperature": cmd.Value}
+			sc.extra = map[string]any{
+				"temperature": cmd.Value,
+				"hvac_mode":   "cool",
+			}
 		case "fan":
 			sc.service = "set_percentage"
 			sc.extra = map[string]any{"percentage": cmd.Value}
