@@ -95,8 +95,10 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                       ),
                       keyboardType: TextInputType.emailAddress,
                       validator: (v) {
-                        if (v == null || v.isEmpty) return l.authEmailRequired;
-                        if (!RegExp(r'^[\w.+-]+@[\w-]+\.\w+$').hasMatch(v)) {
+                        final t = v?.trim() ?? '';
+                        if (t.isEmpty) return l.authEmailRequired;
+                        if (!RegExp(r'^[\w.+-]+@[\w-]+(\.[\w-]+)*\.\w+$')
+                            .hasMatch(t)) {
                           return l.authEmailInvalid;
                         }
                         return null;
