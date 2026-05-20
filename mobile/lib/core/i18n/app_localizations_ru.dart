@@ -418,6 +418,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get offlineUnreachable => 'Сервер недоступен';
 
   @override
+  String get offlineRealtimeLost =>
+      'Обновления в реальном времени приостановлены — потяните, чтобы обновить';
+
+  @override
   String get commonCannotUndo => 'Это действие нельзя отменить.';
 
   @override

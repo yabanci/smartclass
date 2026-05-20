@@ -416,6 +416,10 @@ class AppLocalizationsKk extends AppLocalizations {
   String get offlineUnreachable => 'Сервер қолжетімсіз';
 
   @override
+  String get offlineRealtimeLost =>
+      'Нақты уақыт жаңартулары тоқтатылды — жаңарту үшін төмен тартыңыз';
+
+  @override
   String get commonCannotUndo => 'Бұл әрекетті болдырмау мүмкін емес.';
 
   @override
