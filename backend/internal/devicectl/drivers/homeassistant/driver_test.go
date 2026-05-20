@@ -82,7 +82,7 @@ func TestExecute_Cover_Open(t *testing.T) {
 func TestExecute_Light_SetBrightness(t *testing.T) {
 	srv, rec := fakeHA(t)
 	d := homeassistant.New(srv.Client(), nil)
-	_, err := d.Execute(context.Background(), devicectl.Target{Config: map[string]any{
+	res, err := d.Execute(context.Background(), devicectl.Target{Config: map[string]any{
 		"baseUrl":  srv.URL,
 		"token":    "xyz",
 		"entityId": "light.main",
@@ -90,6 +90,36 @@ func TestExecute_Light_SetBrightness(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, "/api/services/light/turn_on", rec.path)
 	assert.EqualValues(t, 75, rec.body["brightness_pct"])
+	// Regression: SET_VALUE used to fall through inferStatus' switch and
+	// return StatusUnknown, which the device.Service then persisted to the
+	// DB row. The mobile reads `status="unknown"` as isOn=false and flips the
+	// just-tapped toggle back OFF visually. SET_VALUE on a non-cover entity
+	// must keep the device in the ON state.
+	assert.Equal(t, devicectl.StatusOn, res.Status)
+}
+
+func TestExecute_Fan_SetValue_StaysOn(t *testing.T) {
+	srv, _ := fakeHA(t)
+	d := homeassistant.New(srv.Client(), nil)
+	res, err := d.Execute(context.Background(), devicectl.Target{Config: map[string]any{
+		"baseUrl":  srv.URL,
+		"token":    "xyz",
+		"entityId": "fan.dreame",
+	}}, devicectl.Command{Type: devicectl.CmdSetValue, Value: 33})
+	require.NoError(t, err)
+	assert.Equal(t, devicectl.StatusOn, res.Status)
+}
+
+func TestExecute_Cover_SetValue_StaysOpen(t *testing.T) {
+	srv, _ := fakeHA(t)
+	d := homeassistant.New(srv.Client(), nil)
+	res, err := d.Execute(context.Background(), devicectl.Target{Config: map[string]any{
+		"baseUrl":  srv.URL,
+		"token":    "xyz",
+		"entityId": "cover.blinds",
+	}}, devicectl.Command{Type: devicectl.CmdSetValue, Value: 50})
+	require.NoError(t, err)
+	assert.Equal(t, devicectl.StatusOpen, res.Status)
 }
 
 func TestExecute_InvalidConfig(t *testing.T) {

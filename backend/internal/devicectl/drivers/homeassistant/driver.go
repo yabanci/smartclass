@@ -282,6 +282,15 @@ func inferStatus(cmd devicectl.CommandType, domain string) devicectl.Status {
 			return devicectl.StatusClosed
 		}
 		return devicectl.StatusOff
+	case devicectl.CmdSetValue:
+		// Setting brightness / fan speed / temperature implies the device is
+		// (or should be) ON. Returning StatusUnknown here used to overwrite
+		// the DB row to "unknown" right after a fan-speed tap, which the
+		// mobile reads as isOn=false and visually flips the toggle back OFF.
+		if domain == "cover" {
+			return devicectl.StatusOpen
+		}
+		return devicectl.StatusOn
 	}
 	return devicectl.StatusUnknown
 }
