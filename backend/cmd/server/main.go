@@ -144,6 +144,20 @@ func main() {
 	go hassSvc.BootstrapWithRetry(ctx)
 	go purgeExpiredRefreshTokens(ctx, db, logger)
 
+	// HA device state poller — on every tick (1 min) it Probes every
+	// homeassistant-driver device row and (a) syncs status/online from
+	// HA into our DB, publishing device.state_changed when anything
+	// moved (so the mobile UI reflects out-of-band changes made via the
+	// vendor app, and freshly-adopted devices stop showing as offline
+	// until the user pokes them), and (b) for climate/sensor types,
+	// lifts current_temperature/current_humidity off Raw attributes and
+	// feeds them into the sensor pipeline so the Home page's environment
+	// tiles render real values without a standalone Mi temperature
+	// sensor adopted.
+	go sensor.NewHADeviceStatePoller(
+		deviceRepo, deviceSvc, sensorSvc, time.Minute, logger,
+	).Run(ctx)
+
 	authH := auth.NewHandler(authSvc, valid, bundle)
 	userH := user.NewHandler(userSvc, valid, bundle)
 	classroomH := classroom.NewHandler(classroomSvc, valid, bundle)

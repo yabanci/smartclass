@@ -4,6 +4,7 @@ import (
 	"context"
 	"sync"
 	"testing"
+	"time"
 
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
@@ -163,6 +164,75 @@ func TestService_Execute(t *testing.T) {
 		got, err := f.repo.GetByID(ctx, d.ID)
 		require.NoError(t, err)
 		assert.EqualValues(t, 66, got.Config["lastValue"])
+	})
+}
+
+func TestService_ProbeAndSync(t *testing.T) {
+	f := newFixture(t)
+	ctx := context.Background()
+
+	d, err := f.svc.Create(ctx, f.owner, device.CreateInput{
+		ClassroomID: f.classroom.ID, Name: "AC", Type: "climate",
+		Brand: "xiaomi", Driver: stub.Name,
+	})
+	require.NoError(t, err)
+	// Devices land in StatusUnknown right after Create; the Adopt flow
+	// (hass.Service.Adopt) and the periodic ha-state poller both call
+	// ProbeAndSync to bring that to live HA state.
+	require.Equal(t, string(devicectl.StatusUnknown), d.Status)
+
+	t.Run("status change persists and publishes event", func(t *testing.T) {
+		f.driver.SetResult(devicectl.Result{
+			Status: devicectl.StatusOn, Online: true,
+			LastSeen: time.Now().UTC(),
+			Raw:     map[string]any{"current_temperature": 22.5},
+		})
+		before := len(f.broker.Events())
+		synced, res, err := f.svc.ProbeAndSync(ctx, d.ID)
+		require.NoError(t, err)
+		assert.Equal(t, string(devicectl.StatusOn), synced.Status)
+		assert.True(t, synced.Online)
+		// Raw bubbles up so callers (the climate poller) can read
+		// current_temperature.
+		assert.EqualValues(t, 22.5, res.Raw["current_temperature"])
+
+		got, err := f.repo.GetByID(ctx, d.ID)
+		require.NoError(t, err)
+		assert.Equal(t, string(devicectl.StatusOn), got.Status)
+
+		events := f.broker.Events()
+		require.Greater(t, len(events), before)
+		assert.Equal(t, "device.state_changed", events[len(events)-1].Type)
+	})
+
+	t.Run("no event when nothing changed", func(t *testing.T) {
+		// Same result as last tick — must NOT emit a noisy event.
+		before := len(f.broker.Events())
+		_, _, err := f.svc.ProbeAndSync(ctx, d.ID)
+		require.NoError(t, err)
+		assert.Equal(t, before, len(f.broker.Events()))
+	})
+
+	t.Run("probe error marks offline and publishes once", func(t *testing.T) {
+		f.driver.SetError(devicectl.ErrUnavailable)
+		defer f.driver.SetError(nil)
+		before := len(f.broker.Events())
+		_, _, err := f.svc.ProbeAndSync(ctx, d.ID)
+		require.Error(t, err)
+
+		got, err := f.repo.GetByID(ctx, d.ID)
+		require.NoError(t, err)
+		assert.False(t, got.Online)
+
+		events := f.broker.Events()
+		require.Greater(t, len(events), before)
+		assert.Equal(t, "device.unavailable", events[len(events)-1].Type)
+
+		// Second failure in a row does not emit another event (online
+		// was already false on entry).
+		again := len(f.broker.Events())
+		_, _, _ = f.svc.ProbeAndSync(ctx, d.ID)
+		assert.Equal(t, again, len(f.broker.Events()))
 	})
 }
 

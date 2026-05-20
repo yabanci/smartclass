@@ -264,6 +264,72 @@ func (s *Service) Execute(ctx context.Context, p classroom.Principal, id uuid.UU
 	return d, nil
 }
 
+// ProbeAndSync asks the device's driver for its current state and, if it
+// differs from what we have in DB, persists the new status/online/lastSeen
+// and publishes a `device.state_changed` event so subscribed clients
+// re-render. Returns the freshly-probed Result (Raw attributes included)
+// so callers can read climate.current_temperature / current_humidity for
+// downstream pipelines.
+//
+// Used by two paths:
+//
+//	1. hass.Service.Adopt — one-shot sync right after creating a Device row
+//	   so the UI shows the correct toggle state immediately instead of the
+//	   StatusUnknown default that would otherwise persist until the user
+//	   tapped a toggle by hand.
+//	2. The HA state poller (sensor.HADeviceStatePoller) — periodic sweep
+//	   that also surfaces out-of-band changes made via the vendor app
+//	   (e.g. Madiyar flips a Mi Smart Plug from Mi Home → our toggle
+//	   should reflect that on the next tick).
+//
+// Drivers that don't implement Probe meaningfully should still satisfy
+// the interface (the registered HA / SmartThings / generic / stub drivers
+// all do). On Probe error the device is marked offline and an event is
+// published only when online state actually transitions, to avoid
+// noisy broadcasts when a device is briefly unreachable.
+func (s *Service) ProbeAndSync(ctx context.Context, id uuid.UUID) (*Device, devicectl.Result, error) {
+	d, err := s.load(ctx, id)
+	if err != nil {
+		return nil, devicectl.Result{}, err
+	}
+	driver, err := s.factory.Get(d.Driver)
+	if err != nil {
+		return d, devicectl.Result{}, ErrUnknownDriver
+	}
+	target := devicectl.Target{ID: d.ID, Brand: d.Brand, Config: d.Config}
+	res, probeErr := driver.Probe(ctx, target)
+	prevOnline := d.Online
+	prevStatus := d.Status
+	if probeErr != nil {
+		// Probe failed: mark offline so the UI shows the grey dot. Don't
+		// touch status — a transient HA blip shouldn't lie about what
+		// the user last commanded.
+		if prevOnline {
+			if err := s.repo.UpdateState(ctx, d.ID, d.Status, false, d.LastSeenAt); err != nil {
+				return d, res, err
+			}
+			d.Online = false
+			s.publish(ctx, d, "device.unavailable")
+			s.trigger.OnDeviceStateChange(ctx, d.ClassroomID, d.ID, d.Name, false, d.Status)
+		}
+		return d, res, probeErr
+	}
+	d.Status = string(res.Status)
+	d.Online = res.Online
+	ls := res.LastSeen
+	d.LastSeenAt = &ls
+	if err := s.repo.UpdateState(ctx, d.ID, d.Status, d.Online, d.LastSeenAt); err != nil {
+		return d, res, err
+	}
+	if prevStatus != d.Status || prevOnline != d.Online {
+		s.publish(ctx, d, "device.state_changed")
+		if prevOnline != d.Online {
+			s.trigger.OnDeviceStateChange(ctx, d.ClassroomID, d.ID, d.Name, d.Online, d.Status)
+		}
+	}
+	return d, res, nil
+}
+
 func (s *Service) load(ctx context.Context, id uuid.UUID) (*Device, error) {
 	d, err := s.repo.GetByID(ctx, id)
 	if err != nil {

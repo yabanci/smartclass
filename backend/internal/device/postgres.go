@@ -68,6 +68,26 @@ FROM devices WHERE classroom_id=$1 ORDER BY created_at DESC`
 	return out, rows.Err()
 }
 
+func (r *PostgresRepository) ListByDriver(ctx context.Context, driver string) ([]*Device, error) {
+	const q = `
+SELECT id, classroom_id, name, type, brand, driver, config, status, online, last_seen_at, created_at, updated_at
+FROM devices WHERE driver=$1 ORDER BY classroom_id, created_at DESC`
+	rows, err := r.pool.Query(metrics.WithDBOp(ctx, "device.ListByDriver"), q, driver)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []*Device
+	for rows.Next() {
+		d, err := r.scanOne(rows)
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, d)
+	}
+	return out, rows.Err()
+}
+
 type scanner interface {
 	Scan(dst ...any) error
 }
