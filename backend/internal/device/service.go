@@ -236,6 +236,20 @@ func (s *Service) Execute(ctx context.Context, p classroom.Principal, id uuid.UU
 	d.Online = res.Online
 	ls := res.LastSeen
 	d.LastSeenAt = &ls
+	// Persist the commanded value into config.lastValue so the mobile UI can
+	// highlight the currently-active fan level / slider position after a
+	// SET_VALUE command. Without this, the fan Low/Medium/High pill and the
+	// brightness/temperature slider always render the previous value because
+	// the device row's config never reflects what the user just sent.
+	if cmd.Value != nil {
+		if d.Config == nil {
+			d.Config = map[string]any{}
+		}
+		d.Config["lastValue"] = cmd.Value
+		if err := s.repo.Update(ctx, d); err != nil {
+			return nil, err
+		}
+	}
 	if err := s.repo.UpdateState(ctx, d.ID, d.Status, d.Online, d.LastSeenAt); err != nil {
 		return nil, err
 	}
