@@ -42,6 +42,10 @@ type HADeviceStatePoller struct {
 	interval   time.Duration
 	log        *zap.Logger
 	systemUser uuid.UUID
+	// driverName lets tests point the poller at a stub-registered driver
+	// instead of the real "homeassistant" one. Production always uses
+	// the default constructor which keeps "homeassistant".
+	driverName string
 }
 
 // NewHADeviceStatePoller wires the dependencies. interval ≤ 0 falls back
@@ -69,7 +73,18 @@ func NewHADeviceStatePoller(
 		// Role to bypass classroom membership checks in
 		// classroom.Authorize; Ingest does not read the user ID.
 		systemUser: uuid.Nil,
+		driverName: "homeassistant",
 	}
+}
+
+// WithDriverName overrides which `device.driver` column value the poller
+// scans for. Only tests need this — production deploys the HA driver
+// registered under "homeassistant" which is the default.
+func (p *HADeviceStatePoller) WithDriverName(name string) *HADeviceStatePoller {
+	if name != "" {
+		p.driverName = name
+	}
+	return p
 }
 
 // Run blocks until ctx is cancelled. Designed to be launched once as a
@@ -82,19 +97,23 @@ func (p *HADeviceStatePoller) Run(ctx context.Context) {
 		UserID: p.systemUser,
 		Role:   user.RoleAdmin,
 	}
-	p.tick(ctx, principal)
+	p.Tick(ctx, principal)
 	for {
 		select {
 		case <-ctx.Done():
 			return
 		case <-t.C:
-			p.tick(ctx, principal)
+			p.Tick(ctx, principal)
 		}
 	}
 }
 
-func (p *HADeviceStatePoller) tick(ctx context.Context, principal classroom.Principal) {
-	devs, err := p.devices.ListByDriver(ctx, "homeassistant")
+// Tick runs one round of poll → ingest. Exposed for unit tests; production
+// flow only calls it indirectly through Run. Safe to call concurrently
+// only when each call gets a different ctx (one goroutine handles a single
+// poll cycle).
+func (p *HADeviceStatePoller) Tick(ctx context.Context, principal classroom.Principal) {
+	devs, err := p.devices.ListByDriver(ctx, p.driverName)
 	if err != nil {
 		p.log.Warn("ha-poll: list devices failed", zap.Error(err))
 		return
