@@ -155,7 +155,7 @@ func main() {
 	// tiles render real values without a standalone Mi temperature
 	// sensor adopted.
 	go sensor.NewHADeviceStatePoller(
-		deviceRepo, deviceSvc, sensorSvc, time.Minute, logger,
+		deviceRepo, deviceSvc, sensorSvc, 30 * time.Second, logger,
 	).Run(ctx)
 
 	authH := auth.NewHandler(authSvc, valid, bundle)
