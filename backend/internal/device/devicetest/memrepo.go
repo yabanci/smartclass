@@ -53,6 +53,20 @@ func (r *MemRepo) ListByClassroom(_ context.Context, classroomID uuid.UUID) ([]*
 	return out, nil
 }
 
+func (r *MemRepo) ListByDriver(_ context.Context, driver string) ([]*device.Device, error) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	var out []*device.Device
+	for _, d := range r.byID {
+		if d.Driver == driver {
+			c := *d
+			out = append(out, &c)
+		}
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].CreatedAt.After(out[j].CreatedAt) })
+	return out, nil
+}
+
 func (r *MemRepo) Update(_ context.Context, d *device.Device) error {
 	r.mu.Lock()
 	defer r.mu.Unlock()

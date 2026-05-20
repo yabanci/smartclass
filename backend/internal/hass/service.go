@@ -620,7 +620,7 @@ func (s *Service) Adopt(ctx context.Context, p classroom.Principal, in AdoptInpu
 	if brand == "" {
 		brand = "generic"
 	}
-	return s.devices.Create(ctx, p, device.CreateInput{
+	d, err := s.devices.Create(ctx, p, device.CreateInput{
 		ClassroomID: in.ClassroomID,
 		Name:        name,
 		Type:        typeGuess,
@@ -634,6 +634,19 @@ func (s *Service) Adopt(ctx context.Context, p classroom.Principal, in AdoptInpu
 			// device rows never hold a stale access token.
 		},
 	})
+	if err != nil {
+		return nil, err
+	}
+	// One-shot Probe right after creation so the mobile UI sees the actual
+	// HA state (toggle reflects the lamp / plug / AC's real on/off) instead
+	// of the StatusUnknown default that would otherwise persist until the
+	// user tapped the toggle by hand. Probe failures are swallowed: the
+	// device row already exists and the periodic poller will retry on its
+	// next tick.
+	if synced, _, perr := s.devices.ProbeAndSync(ctx, d.ID); perr == nil && synced != nil {
+		d = synced
+	}
+	return d, nil
 }
 
 func deviceTypeFromDomain(d string) string {
