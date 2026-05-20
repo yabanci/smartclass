@@ -868,6 +868,12 @@ abstract class AppLocalizations {
   /// **'Server unreachable'**
   String get offlineUnreachable;
 
+  /// No description provided for @offlineRealtimeLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Real-time updates paused — pull to refresh'**
+  String get offlineRealtimeLost;
+
   /// No description provided for @commonCannotUndo.
   ///
   /// In en, this message translates to:

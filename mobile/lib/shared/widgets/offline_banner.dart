@@ -7,6 +7,7 @@ import '../../app.dart';
 import '../../core/connection/connection_mode.dart';
 import '../../core/connection/resolver.dart';
 import '../../core/i18n/app_localizations.dart';
+import '../../core/ws/ws_client.dart';
 
 class OfflineBanner extends StatefulWidget {
   final Widget child;
@@ -21,40 +22,41 @@ class _OfflineBannerState extends State<OfflineBanner>
   bool _offline = false;
   // C-016: separate flag for when network is up but server is unreachable.
   bool _unreachable = false;
-  late StreamSubscription<List<ConnectivityResult>> _sub;
+  // Real-time updates lost — WS gave up after max reconnect attempts. REST
+  // still works, but the device list won't update on its own; we surface a
+  // softer yellow banner so the user knows pull-to-refresh is needed.
+  bool _wsFailed = false;
+
+  late StreamSubscription<List<ConnectivityResult>> _connSub;
+  late StreamSubscription<WsState> _wsSub;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _sub = Connectivity().onConnectivityChanged.listen((results) {
+    _connSub = Connectivity().onConnectivityChanged.listen((results) {
       final isOffline = results.every((r) => r == ConnectivityResult.none);
       if (!mounted) return;
       if (isOffline) {
-        // No connectivity at all.
         setState(() {
           _offline = true;
           _unreachable = false;
         });
       } else {
-        // Network is up — resolve server reachability.
         _checkReachability();
       }
     });
-    // Initial check on first mount — covers the case where the app starts
-    // while connectivity_plus is reporting steady state (no change event
-    // will arrive), but the backend was unreachable at app launch.
+    _wsSub = WsClient.instance.connectionState.listen((s) {
+      if (!mounted) return;
+      setState(() {
+        _wsFailed = s == WsState.failed;
+      });
+    });
     _checkReachability();
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    // Re-resolve when the app comes back to the foreground. Without this
-    // the banner is sticky after a transient backend hiccup (e.g. a deploy
-    // restart): the user puts the phone down, the backend comes back, but
-    // the offline_banner only listens to connectivity_plus events which
-    // do not fire when the underlying network state is steady. The user
-    // would have to swipe-close + reopen the app to recover.
     if (state == AppLifecycleState.resumed) {
       _checkReachability();
     }
@@ -72,26 +74,36 @@ class _OfflineBannerState extends State<OfflineBanner>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    _sub.cancel();
+    _connSub.cancel();
+    _wsSub.cancel();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final showBanner = _offline || _unreachable;
+
+    // Connectivity/reachability errors trump the WS-failed banner — if the
+    // network is down or the API isn't reachable the user already sees red,
+    // a second softer banner would just be noise.
+    final showHardBanner = _offline || _unreachable;
+    final showSoftBanner = !showHardBanner && _wsFailed;
+
     final message = _offline
         ? l.offlineNoInternet
-        // C-016: distinct message when server is unreachable.
-        : l.offlineUnreachable;
+        : _unreachable
+            ? l.offlineUnreachable
+            : l.offlineRealtimeLost;
+
+    final color = showHardBanner ? kDanger : const Color(0xFFD97706); // amber-600
 
     return Column(
       children: [
         AnimatedContainer(
           duration: const Duration(milliseconds: 300),
-          height: showBanner ? 32 : 0,
-          color: kDanger,
-          child: showBanner
+          height: (showHardBanner || showSoftBanner) ? 32 : 0,
+          color: color,
+          child: (showHardBanner || showSoftBanner)
               ? Center(
                   child: Text(
                     message,

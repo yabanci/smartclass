@@ -140,6 +140,7 @@
   "profileNewPassword": "New password",
   "offlineNoInternet": "No internet connection",
   "offlineUnreachable": "Server unreachable",
+  "offlineRealtimeLost": "Real-time updates paused — pull to refresh",
   "commonCannotUndo": "This action cannot be undone.",
   "scenesStepCount": "{count, plural, =1{1 step} other{{count} steps}}",
   "@scenesStepCount": {

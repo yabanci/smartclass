@@ -416,6 +416,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offlineUnreachable => 'Server unreachable';
 
   @override
+  String get offlineRealtimeLost =>
+      'Real-time updates paused — pull to refresh';
+
+  @override
   String get commonCannotUndo => 'This action cannot be undone.';
 
   @override

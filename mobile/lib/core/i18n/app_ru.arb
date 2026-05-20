@@ -140,6 +140,7 @@
   "profileNewPassword": "Новый пароль",
   "offlineNoInternet": "Нет подключения к интернету",
   "offlineUnreachable": "Сервер недоступен",
+  "offlineRealtimeLost": "Обновления в реальном времени приостановлены — потяните, чтобы обновить",
   "commonCannotUndo": "Это действие нельзя отменить.",
   "scenesStepCount": "{count, plural, =1{1 шаг} few{{count} шага} other{{count} шагов}}",
   "@scenesStepCount": {

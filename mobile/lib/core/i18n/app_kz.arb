@@ -140,6 +140,7 @@
   "profileNewPassword": "Жаңа құпия сөз",
   "offlineNoInternet": "Интернетке қосылым жоқ",
   "offlineUnreachable": "Сервер қолжетімсіз",
+  "offlineRealtimeLost": "Нақты уақыт жаңартулары тоқтатылды — жаңарту үшін төмен тартыңыз",
   "commonCannotUndo": "Бұл әрекетті болдырмау мүмкін емес.",
   "scenesStepCount": "{count, plural, =1{1 қадам} other{{count} қадам}}",
   "@scenesStepCount": {
