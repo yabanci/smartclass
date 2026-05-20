@@ -16,7 +16,8 @@ class OfflineBanner extends StatefulWidget {
   State<OfflineBanner> createState() => _OfflineBannerState();
 }
 
-class _OfflineBannerState extends State<OfflineBanner> {
+class _OfflineBannerState extends State<OfflineBanner>
+    with WidgetsBindingObserver {
   bool _offline = false;
   // C-016: separate flag for when network is up but server is unreachable.
   bool _unreachable = false;
@@ -25,6 +26,7 @@ class _OfflineBannerState extends State<OfflineBanner> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _sub = Connectivity().onConnectivityChanged.listen((results) {
       final isOffline = results.every((r) => r == ConnectivityResult.none);
       if (!mounted) return;
@@ -39,6 +41,23 @@ class _OfflineBannerState extends State<OfflineBanner> {
         _checkReachability();
       }
     });
+    // Initial check on first mount — covers the case where the app starts
+    // while connectivity_plus is reporting steady state (no change event
+    // will arrive), but the backend was unreachable at app launch.
+    _checkReachability();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // Re-resolve when the app comes back to the foreground. Without this
+    // the banner is sticky after a transient backend hiccup (e.g. a deploy
+    // restart): the user puts the phone down, the backend comes back, but
+    // the offline_banner only listens to connectivity_plus events which
+    // do not fire when the underlying network state is steady. The user
+    // would have to swipe-close + reopen the app to recover.
+    if (state == AppLifecycleState.resumed) {
+      _checkReachability();
+    }
   }
 
   Future<void> _checkReachability() async {
@@ -52,6 +71,7 @@ class _OfflineBannerState extends State<OfflineBanner> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _sub.cancel();
     super.dispose();
   }
