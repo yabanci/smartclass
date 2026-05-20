@@ -148,6 +148,22 @@ func TestService_Execute(t *testing.T) {
 		require.NoError(t, err)
 		assert.False(t, got.Online)
 	})
+
+	t.Run("SET_VALUE persists cmd.Value to config.lastValue", func(t *testing.T) {
+		// Regression: the mobile fan Low/Medium/High pill highlights based on
+		// device.config["lastValue"]; the brightness/temperature slider reads
+		// the same field. Without persisting cmd.Value the user's tap would
+		// fire the physical device correctly but the UI would keep showing
+		// the previous level.
+		res, err := f.svc.Execute(ctx, f.owner, d.ID,
+			devicectl.Command{Type: devicectl.CmdSetValue, Value: 66})
+		require.NoError(t, err)
+		assert.EqualValues(t, 66, res.Config["lastValue"])
+
+		got, err := f.repo.GetByID(ctx, d.ID)
+		require.NoError(t, err)
+		assert.EqualValues(t, 66, got.Config["lastValue"])
+	})
 }
 
 func TestService_ListByClassroom(t *testing.T) {
