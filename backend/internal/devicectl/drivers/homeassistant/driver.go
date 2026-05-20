@@ -182,6 +182,20 @@ func (d *Driver) Execute(ctx context.Context, t devicectl.Target, cmd devicectl.
 		if err != nil {
 			return err
 		}
+		// Climate SET_VALUE preflight: xiaomi_home's async_set_temperature
+		// silently ignores the hvac_mode kwarg (climate.py:160-170 reads
+		// only ATTR_TEMPERATURE). If the AC is currently in mode=off,
+		// Mi Cloud rejects target-temperature with "device cannot perform
+		// this operation in the current state". Issue a separate
+		// set_hvac_mode=cool call first and wait for it; the subsequent
+		// set_temperature then lands on an AC that's in a mode that
+		// accepts target-temp changes. Best-effort — if this call fails
+		// (e.g. AC is genuinely offline) we still try the temperature
+		// call and let it report the failure to the user.
+		if domain == "climate" && cmd.Type == devicectl.CmdSetValue {
+			_ = d.callService(ctx, cfg.BaseURL, token, "climate", "set_hvac_mode",
+				map[string]any{"entity_id": cfg.EntityID, "hvac_mode": "cool"})
+		}
 		body := map[string]any{"entity_id": cfg.EntityID}
 		for k, v := range sc.extra {
 			body[k] = v
@@ -191,7 +205,7 @@ func (d *Driver) Execute(ctx context.Context, t devicectl.Target, cmd devicectl.
 			return err
 		}
 		out = devicectl.Result{
-			Status:   inferStatus(cmd.Type, domain),
+			Status:   inferStatus(cmd.Type, domain, cmd.Value),
 			Online:   true,
 			LastSeen: time.Now().UTC(),
 		}
@@ -280,11 +294,27 @@ func stateToStatus(s string) devicectl.Status {
 		return devicectl.StatusOpen
 	case "closed", "closing":
 		return devicectl.StatusClosed
+	// Climate `hvac_mode` values reported as the entity's state string.
+	// xiaomi_home's climate entity (and any other HA climate integration)
+	// surfaces "cool" / "heat" / "dry" / "fan_only" / "auto" / "heat_cool"
+	// as the bare state when the AC is on. Without these the poller
+	// rewrote the row to status=unknown every minute, and the mobile
+	// (isOn = status == "on" || "open") would visually flip the toggle
+	// OFF even though the AC was actively cooling.
+	case "cool", "heat", "dry", "fan_only", "auto", "heat_cool", "fan":
+		return devicectl.StatusOn
+	// Media-player / lock / vacuum-style states that all mean the device
+	// is doing something. Kept conservative — anything unfamiliar still
+	// maps to Unknown so the UI doesn't lie.
+	case "playing", "paused", "buffering", "idle", "unlocked", "cleaning", "returning":
+		return devicectl.StatusOn
+	case "locked", "docked":
+		return devicectl.StatusOff
 	}
 	return devicectl.StatusUnknown
 }
 
-func inferStatus(cmd devicectl.CommandType, domain string) devicectl.Status {
+func inferStatus(cmd devicectl.CommandType, domain string, value any) devicectl.Status {
 	switch cmd {
 	case devicectl.CmdOn:
 		return devicectl.StatusOn
@@ -305,10 +335,47 @@ func inferStatus(cmd devicectl.CommandType, domain string) devicectl.Status {
 		// (or should be) ON. Returning StatusUnknown here used to overwrite
 		// the DB row to "unknown" right after a fan-speed tap, which the
 		// mobile reads as isOn=false and visually flips the toggle back OFF.
+		//
+		// Edge case: when the slider sits at 0 (brightness 0%, fan
+		// percentage 0, cover position 0) the physical device is in fact
+		// off / closed. Mapping those to StatusOn would visually keep the
+		// toggle green for a few ticks until the poller's Probe corrects
+		// it. The climate domain is exempt — 0°C is just very cold, not
+		// power-off.
+		if isZeroish(value) && domain != "climate" {
+			if domain == "cover" {
+				return devicectl.StatusClosed
+			}
+			return devicectl.StatusOff
+		}
 		if domain == "cover" {
 			return devicectl.StatusOpen
 		}
 		return devicectl.StatusOn
 	}
 	return devicectl.StatusUnknown
+}
+
+// isZeroish reports whether a SET_VALUE payload is numerically zero. Used
+// by inferStatus to decide that a brightness/fan-percentage/cover-position
+// command of 0 means the device was set OFF (or CLOSED for covers).
+// Returns false for any non-numeric input so the existing StatusOn /
+// StatusOpen fallback still applies — climate handles temperatures via a
+// different branch entirely.
+func isZeroish(v any) bool {
+	switch n := v.(type) {
+	case nil:
+		return false
+	case int:
+		return n == 0
+	case int32:
+		return n == 0
+	case int64:
+		return n == 0
+	case float32:
+		return n == 0
+	case float64:
+		return n == 0
+	}
+	return false
 }
