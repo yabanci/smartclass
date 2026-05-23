@@ -28,3 +28,6 @@ dist/
 
 # Docker
 .docker/
+
+# Claude local state
+.claude/

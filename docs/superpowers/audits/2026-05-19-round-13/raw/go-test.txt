@@ -1,0 +1,41 @@
+?   	smartclass/cmd/server	[no test files]
+ok  	smartclass/internal/analytics	2.237s
+ok  	smartclass/internal/auditlog	1.721s
+ok  	smartclass/internal/auth	2.854s
+ok  	smartclass/internal/classroom	3.082s
+?   	smartclass/internal/classroom/classroomtest	[no test files]
+?   	smartclass/internal/config	[no test files]
+ok  	smartclass/internal/device	3.401s
+?   	smartclass/internal/device/devicetest	[no test files]
+ok  	smartclass/internal/devicectl	3.415s
+ok  	smartclass/internal/devicectl/drivers/generic	3.872s
+ok  	smartclass/internal/devicectl/drivers/homeassistant	4.340s
+ok  	smartclass/internal/devicectl/drivers/smartthings	3.809s
+?   	smartclass/internal/devicectl/drivers/stub	[no test files]
+ok  	smartclass/internal/devicetoken	3.769s
+?   	smartclass/internal/devicetoken/devicetokentest	[no test files]
+ok  	smartclass/internal/hass	3.583s
+?   	smartclass/internal/hass/hasstest	[no test files]
+ok  	smartclass/internal/notification	3.795s
+?   	smartclass/internal/notification/notificationtest	[no test files]
+ok  	smartclass/internal/platform/hasher	5.234s
+?   	smartclass/internal/platform/httpx	[no test files]
+ok  	smartclass/internal/platform/httpx/middleware	3.548s
+ok  	smartclass/internal/platform/i18n	3.474s
+ok  	smartclass/internal/platform/metrics	3.068s
+?   	smartclass/internal/platform/postgres	[no test files]
+ok  	smartclass/internal/platform/tokens	3.344s
+ok  	smartclass/internal/platform/validation	3.314s
+ok  	smartclass/internal/pushnotif	3.021s
+ok  	smartclass/internal/realtime	3.225s
+ok  	smartclass/internal/realtime/ws	2.633s
+ok  	smartclass/internal/scene	2.611s
+?   	smartclass/internal/scene/scenetest	[no test files]
+ok  	smartclass/internal/schedule	2.628s
+?   	smartclass/internal/schedule/scheduletest	[no test files]
+ok  	smartclass/internal/sensor	2.853s
+?   	smartclass/internal/sensor/sensortest	[no test files]
+ok  	smartclass/internal/server	5.121s
+ok  	smartclass/internal/user	3.419s
+?   	smartclass/internal/user/usertest	[no test files]
+EXIT=0

@@ -1,0 +1,41 @@
+	smartclass/cmd/server		coverage: 0.0% of statements
+ok  	smartclass/internal/analytics	1.770s	coverage: 15.6% of statements
+ok  	smartclass/internal/auditlog	2.234s	coverage: 7.5% of statements
+ok  	smartclass/internal/auth	2.975s	coverage: 64.0% of statements
+ok  	smartclass/internal/classroom	3.241s	coverage: 33.7% of statements
+	smartclass/internal/classroom/classroomtest		coverage: 0.0% of statements
+	smartclass/internal/config		coverage: 0.0% of statements
+ok  	smartclass/internal/device	3.587s	coverage: 16.2% of statements
+	smartclass/internal/device/devicetest		coverage: 0.0% of statements
+ok  	smartclass/internal/devicectl	3.906s	coverage: 100.0% of statements
+ok  	smartclass/internal/devicectl/drivers/generic	4.386s	coverage: 75.0% of statements
+ok  	smartclass/internal/devicectl/drivers/homeassistant	4.768s	coverage: 67.2% of statements
+ok  	smartclass/internal/devicectl/drivers/smartthings	4.018s	coverage: 74.6% of statements
+	smartclass/internal/devicectl/drivers/stub		coverage: 0.0% of statements
+ok  	smartclass/internal/devicetoken	3.205s	coverage: 41.0% of statements
+	smartclass/internal/devicetoken/devicetokentest		coverage: 0.0% of statements
+ok  	smartclass/internal/hass	3.072s	coverage: 14.3% of statements
+	smartclass/internal/hass/hasstest		coverage: 0.0% of statements
+ok  	smartclass/internal/notification	3.429s	coverage: 47.5% of statements
+	smartclass/internal/notification/notificationtest		coverage: 0.0% of statements
+ok  	smartclass/internal/platform/hasher	5.359s	coverage: 87.5% of statements
+	smartclass/internal/platform/httpx		coverage: 0.0% of statements
+ok  	smartclass/internal/platform/httpx/middleware	3.843s	coverage: 27.5% of statements
+ok  	smartclass/internal/platform/i18n	4.244s	coverage: 59.3% of statements
+ok  	smartclass/internal/platform/metrics	4.224s	coverage: 98.5% of statements
+	smartclass/internal/platform/postgres		coverage: 0.0% of statements
+ok  	smartclass/internal/platform/tokens	3.974s	coverage: 71.8% of statements
+ok  	smartclass/internal/platform/validation	3.999s	coverage: 68.4% of statements
+ok  	smartclass/internal/pushnotif	3.071s	coverage: 49.4% of statements
+ok  	smartclass/internal/realtime	3.337s	coverage: 50.0% of statements
+ok  	smartclass/internal/realtime/ws	2.802s	coverage: 66.5% of statements
+ok  	smartclass/internal/scene	2.526s	coverage: 36.7% of statements
+	smartclass/internal/scene/scenetest		coverage: 0.0% of statements
+ok  	smartclass/internal/schedule	2.428s	coverage: 38.7% of statements
+	smartclass/internal/schedule/scheduletest		coverage: 0.0% of statements
+ok  	smartclass/internal/sensor	2.598s	coverage: 14.8% of statements
+	smartclass/internal/sensor/sensortest		coverage: 0.0% of statements
+ok  	smartclass/internal/server	4.999s	coverage: 29.4% of statements
+ok  	smartclass/internal/user	3.386s	coverage: 41.4% of statements
+	smartclass/internal/user/usertest		coverage: 0.0% of statements
+EXIT=0

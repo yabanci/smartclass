@@ -1,0 +1,52 @@
+=== Symbol Results ===
+
+Vulnerability #1: GO-2026-4986
+    Quadratic string concatentation in consumeComment in net/mail
+  More info: https://pkg.go.dev/vuln/GO-2026-4986
+  Standard library
+    Found in: net/mail@go1.26.2
+    Fixed in: net/mail@go1.26.3
+    Example traces found:
+      #1: internal/platform/validation/validation.go:38:19: validation.Validator.Struct calls validator.Validate.Struct, which eventually calls mail.ParseAddress
+
+Vulnerability #2: GO-2026-4977
+    Quadratic string concatenation in consumePhrase in net/mail
+  More info: https://pkg.go.dev/vuln/GO-2026-4977
+  Standard library
+    Found in: net/mail@go1.26.2
+    Fixed in: net/mail@go1.26.3
+    Example traces found:
+      #1: internal/platform/validation/validation.go:38:19: validation.Validator.Struct calls validator.Validate.Struct, which eventually calls mail.ParseAddress
+
+Vulnerability #3: GO-2026-4971
+    Panic in Dial and LookupPort when handling NUL byte on Windows in net
+  More info: https://pkg.go.dev/vuln/GO-2026-4971
+  Standard library
+    Found in: net@go1.26.2
+    Fixed in: net@go1.26.3
+    Example traces found:
+      #1: internal/devicectl/drivers/homeassistant/driver.go:200:26: homeassistant.Driver.Probe calls http.Client.Do, which eventually calls net.Dialer.Dial
+      #2: internal/hass/client.go:418:43: hass.Client.ListInProgressFlows calls websocket.Dialer.DialContext, which eventually calls net.Dialer.DialContext
+      #3: internal/server/server.go:191:71: server.Server.ListenAndServe calls http.Server.ListenAndServe, which calls net.Listen
+      #4: internal/platform/validation/validation.go:38:19: validation.Validator.Struct calls validator.Validate.Struct, which eventually calls net.ResolveIPAddr
+      #5: internal/platform/validation/validation.go:38:19: validation.Validator.Struct calls validator.Validate.Struct, which eventually calls net.ResolveTCPAddr
+      #6: internal/platform/validation/validation.go:38:19: validation.Validator.Struct calls validator.Validate.Struct, which eventually calls net.ResolveUDPAddr
+      #7: internal/platform/postgres/db.go:69:24: postgres.DB.Migrate calls sql.Open, which eventually calls net.Resolver.LookupHost
+
+Vulnerability #4: GO-2026-4918
+    Infinite loop in HTTP/2 transport when given bad SETTINGS_MAX_FRAME_SIZE in
+    net/http/internal/http2 in golang.org/x/net
+  More info: https://pkg.go.dev/vuln/GO-2026-4918
+  Standard library
+    Found in: net/http@go1.26.2
+    Fixed in: net/http@go1.26.3
+    Example traces found:
+      #1: internal/devicectl/drivers/homeassistant/driver.go:200:26: homeassistant.Driver.Probe calls http.Client.Do
+      #2: internal/pushnotif/client.go:117:33: pushnotif.Client.accessToken calls oauth2.reuseTokenSource.Token, which eventually calls http.Client.PostForm
+
+Your code is affected by 4 vulnerabilities from the Go standard library.
+This scan also found 1 vulnerability in packages you import and 3
+vulnerabilities in modules you require, but your code doesn't appear to call
+these vulnerabilities.
+Use '-show verbose' for more details.
+EXIT=3
